@@ -79,10 +79,24 @@ struct Violation {
     message: String,
 }
 
+#[derive(Debug, Clone, Copy)]
+struct TextEdit {
+    start: u32,
+    end: u32,
+    replacement: &'static str,
+}
+
+#[derive(Debug)]
+struct FileOutcome {
+    violations: Vec<Violation>,
+    fixed: bool,
+}
+
 #[derive(Debug, Default, Clone, Serialize)]
 struct ScanStats {
     files: usize,
     violations: usize,
+    fixed_files: usize,
     elapsed_ms: u128,
 }
 
@@ -157,6 +171,7 @@ struct Cli {
     config_path: Option<PathBuf>,
     ignore_path: Option<PathBuf>,
     json: bool,
+    fix: bool,
 }
 
 #[derive(Debug)]
@@ -358,6 +373,7 @@ fn parse_cli() -> Result<Option<Cli>, String> {
     let mut config_path = None;
     let mut ignore_path = None;
     let mut json = false;
+    let mut fix = false;
 
     while let Some(arg) = args.next() {
         match arg.to_str() {
@@ -379,6 +395,9 @@ fn parse_cli() -> Result<Option<Cli>, String> {
             }
             Some("--json") => {
                 json = true;
+            }
+            Some("--fix") => {
+                fix = true;
             }
             Some(flag) if flag.starts_with('-') => {
                 return Err(format!("error: unknown flag {flag}"));
@@ -402,12 +421,13 @@ fn parse_cli() -> Result<Option<Cli>, String> {
         config_path,
         ignore_path,
         json,
+        fix,
     }))
 }
 
 fn print_usage(program: &OsStr) {
     eprintln!(
-        "usage: {} [--config PATH] [--ignore-file PATH] [--json] <target-directory>",
+        "usage: {} [--config PATH] [--ignore-file PATH] [--json] [--fix] <target-directory>",
         Path::new(program).display()
     );
 }
@@ -430,7 +450,7 @@ fn run(cli: Cli) -> io::Result<Report> {
         .map_or(1, usize::from)
         .max(1);
     let (path_tx, path_rx) = bounded::<PathBuf>(workers * PATH_QUEUE_MULTIPLIER);
-    let (result_tx, result_rx) = bounded::<Vec<Violation>>(workers * RESULT_QUEUE_MULTIPLIER);
+    let (result_tx, result_rx) = bounded::<FileOutcome>(workers * RESULT_QUEUE_MULTIPLIER);
 
     let root_for_walk = cli.root.clone();
     let config_for_walk = config_ignore_matcher(&cli.root, &config.ignore_patterns)?;
@@ -440,12 +460,15 @@ fn run(cli: Cli) -> io::Result<Report> {
     let config = Arc::new(config);
     for _ in 0..workers {
         let path_rx: Receiver<PathBuf> = path_rx.clone();
-        let result_tx: Sender<Vec<Violation>> = result_tx.clone();
+        let result_tx: Sender<FileOutcome> = result_tx.clone();
         let config = Arc::clone(&config);
+        let fix = cli.fix;
         worker_handles.push(thread::spawn(move || {
             while let Ok(path) = path_rx.recv() {
-                let violations = lint_file(&path, &config);
-                if !violations.is_empty() && result_tx.send(violations).is_err() {
+                let result = lint_file(&path, &config, fix);
+                if (!result.violations.is_empty() || result.fixed)
+                    && result_tx.send(result).is_err()
+                {
                     break;
                 }
             }
@@ -455,8 +478,12 @@ fn run(cli: Cli) -> io::Result<Report> {
     drop(result_tx);
 
     let mut violations = Vec::new();
+    let mut fixed_files = 0usize;
     for mut batch in result_rx {
-        violations.append(&mut batch);
+        if batch.fixed {
+            fixed_files += 1;
+        }
+        violations.append(&mut batch.violations);
     }
 
     let walk_result = walker.join().unwrap_or_else(|_| {
@@ -484,6 +511,7 @@ fn run(cli: Cli) -> io::Result<Report> {
     let stats = ScanStats {
         files: files_scanned,
         violations: violations.len(),
+        fixed_files,
         elapsed_ms: started.elapsed().as_millis(),
     };
 
@@ -670,18 +698,21 @@ fn is_supported_source(path: &Path) -> bool {
     )
 }
 
-fn lint_file(path: &Path, config: &Config) -> Vec<Violation> {
+fn lint_file(path: &Path, config: &Config, fix: bool) -> FileOutcome {
     let path = Arc::new(path.to_path_buf());
     let source = match fs::read_to_string(&*path) {
         Ok(source) => source,
         Err(_) => {
-            return vec![Violation {
-                path,
-                line: 1,
-                column: 1,
-                rule: "io",
-                message: "failed to read source file as UTF-8".to_string(),
-            }]
+            return FileOutcome {
+                violations: vec![Violation {
+                    path,
+                    line: 1,
+                    column: 1,
+                    rule: "io",
+                    message: "failed to read source file as UTF-8".to_string(),
+                }],
+                fixed: false,
+            };
         }
     };
 
@@ -691,7 +722,10 @@ fn lint_file(path: &Path, config: &Config) -> Vec<Violation> {
     let lines = LineIndex::new(&source);
 
     if !parse_result.diagnostics.is_empty() {
-        return parse_diagnostics(&path, &lines, &parse_result.diagnostics);
+        return FileOutcome {
+            violations: parse_diagnostics(&path, &lines, &parse_result.diagnostics),
+            fixed: false,
+        };
     }
 
     let suppressions = build_suppressions(
@@ -705,11 +739,23 @@ fn lint_file(path: &Path, config: &Config) -> Vec<Violation> {
         lines: &lines,
         suppressions: &suppressions,
         rules: config.rules,
+        fix,
+        edits: Vec::new(),
         violations: Vec::new(),
     };
 
     context.visit_program(&parse_result.program);
-    context.violations
+
+    let fixed = if fix && !context.edits.is_empty() {
+        apply_text_edits(&path, &source, &context.edits).is_ok()
+    } else {
+        false
+    };
+
+    FileOutcome {
+        violations: context.violations,
+        fixed,
+    }
 }
 
 fn parse_diagnostics(
@@ -746,6 +792,8 @@ struct LintContext<'a> {
     lines: &'a LineIndex,
     suppressions: &'a SuppressionSet,
     rules: RuleSettings,
+    fix: bool,
+    edits: Vec<TextEdit>,
     violations: Vec<Violation>,
 }
 
@@ -766,12 +814,24 @@ impl<'a> LintContext<'a> {
             message: rule.message().to_string(),
         });
     }
+
+    fn add_var_fix(&mut self, span: Span) {
+        if self.fix {
+            self.edits.push(TextEdit {
+                start: span.start,
+                end: span.start.saturating_add(3),
+                replacement: "let",
+            });
+        } else {
+            self.push(span, RuleId::NoVar);
+        }
+    }
 }
 
 impl<'a> Visit<'a> for LintContext<'_> {
     fn visit_variable_declaration(&mut self, declaration: &VariableDeclaration<'a>) {
         if declaration.kind == VariableDeclarationKind::Var {
-            self.push(declaration.span, RuleId::NoVar);
+            self.add_var_fix(declaration.span);
         }
         walk::walk_variable_declaration(self, declaration);
     }
@@ -900,6 +960,22 @@ fn parse_rule_targets(rest: &str) -> Vec<Option<RuleId>> {
         .collect()
 }
 
+fn apply_text_edits(path: &Path, source: &str, edits: &[TextEdit]) -> io::Result<()> {
+    if edits.is_empty() {
+        return Ok(());
+    }
+
+    let mut output = source.to_owned();
+    let mut edits = edits.to_vec();
+    edits.sort_unstable_by(|a, b| b.start.cmp(&a.start).then(b.end.cmp(&a.end)));
+
+    for edit in edits {
+        output.replace_range(edit.start as usize..edit.end as usize, edit.replacement);
+    }
+
+    fs::write(path, output)
+}
+
 fn merge_ranges(ranges: &mut Vec<LineRange>) {
     if ranges.len() <= 1 {
         return;
@@ -928,15 +1004,18 @@ fn print_report(report: &Report) {
 
     if report.violations.is_empty() {
         println!(
-            "TurboLint: clean - {} files scanned in {} ms",
-            report.stats.files, report.stats.elapsed_ms
+            "TurboLint: clean - {} files scanned, {} fix(es) applied in {} ms",
+            report.stats.files, report.stats.fixed_files, report.stats.elapsed_ms
         );
         return;
     }
 
     println!(
-        "TurboLint: found {} violation(s) in {} files ({} ms)\n",
-        report.stats.violations, report.stats.files, report.stats.elapsed_ms
+        "TurboLint: found {} violation(s) in {} files, {} fix(es) applied ({} ms)\n",
+        report.stats.violations,
+        report.stats.files,
+        report.stats.fixed_files,
+        report.stats.elapsed_ms
     );
     for violation in &report.violations {
         println!(
@@ -950,8 +1029,11 @@ fn print_report(report: &Report) {
     }
 
     println!(
-        "\nTurboLint summary: {} file(s), {} issue(s), {} ms",
-        report.stats.files, report.stats.violations, report.stats.elapsed_ms
+        "\nTurboLint summary: {} file(s), {} issue(s), {} fix(es), {} ms",
+        report.stats.files,
+        report.stats.violations,
+        report.stats.fixed_files,
+        report.stats.elapsed_ms
     );
 }
 

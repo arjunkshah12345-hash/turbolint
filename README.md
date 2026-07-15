@@ -23,12 +23,15 @@ when the tree is clean.
 - `--config PATH`: load rule toggles and extra ignore patterns from a JSON file
 - `--ignore-file PATH`: load extra ignore globs from a text file
 - `--json`: emit structured JSON output with scan stats and violations
+- `--fix`: apply safe autofixes for `no-var` by rewriting `var` to `let`
 
 ## Rules
 
 - `no-eval`: flags `eval(...)`
 - `no-var`: flags `var` declarations
 - `no-console-log`: flags `console.log(...)`
+
+Only `no-var` is auto-fixable. The other rules are report-only by design.
 
 ## Architecture
 
