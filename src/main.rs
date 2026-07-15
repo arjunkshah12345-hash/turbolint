@@ -1,5 +1,6 @@
 use std::cmp::Ordering;
 use std::env;
+use std::ffi::OsStr;
 use std::fs;
 use std::io;
 use std::path::{Path, PathBuf};
@@ -8,17 +9,65 @@ use std::sync::Arc;
 use std::thread;
 
 use crossbeam_channel::{bounded, Receiver, Sender};
+use globset::{Glob, GlobSet, GlobSetBuilder};
 use oxc_allocator::Allocator;
 use oxc_ast::ast::{
-    CallExpression, Expression, StaticMemberExpression, VariableDeclaration,
+    CallExpression, Comment, Expression, StaticMemberExpression, VariableDeclaration,
     VariableDeclarationKind,
 };
 use oxc_ast_visit::{walk, Visit};
 use oxc_parser::Parser;
 use oxc_span::{SourceType, Span};
+use serde::Deserialize;
 
 const PATH_QUEUE_MULTIPLIER: usize = 8;
 const RESULT_QUEUE_MULTIPLIER: usize = 16;
+const DEFAULT_CONFIG_FILE: &str = "turbolint.json";
+const DEFAULT_IGNORE_FILE: &str = ".turbolintignore";
+
+#[derive(Copy, Clone, Debug, Eq, PartialEq)]
+enum RuleId {
+    NoEval,
+    NoVar,
+    NoConsoleLog,
+}
+
+impl RuleId {
+    const ALL: [RuleId; 3] = [RuleId::NoEval, RuleId::NoVar, RuleId::NoConsoleLog];
+
+    fn as_str(self) -> &'static str {
+        match self {
+            RuleId::NoEval => "no-eval",
+            RuleId::NoVar => "no-var",
+            RuleId::NoConsoleLog => "no-console-log",
+        }
+    }
+
+    fn message(self) -> &'static str {
+        match self {
+            RuleId::NoEval => "avoid calling eval()",
+            RuleId::NoVar => "use let or const instead of var",
+            RuleId::NoConsoleLog => "avoid calling console.log()",
+        }
+    }
+
+    fn index(self) -> usize {
+        match self {
+            RuleId::NoEval => 0,
+            RuleId::NoVar => 1,
+            RuleId::NoConsoleLog => 2,
+        }
+    }
+
+    fn from_name(name: &str) -> Option<Self> {
+        match name {
+            "no-eval" => Some(RuleId::NoEval),
+            "no-var" => Some(RuleId::NoVar),
+            "no-console-log" => Some(RuleId::NoConsoleLog),
+            _ => None,
+        }
+    }
+}
 
 #[derive(Debug, Clone)]
 struct Violation {
@@ -26,7 +75,79 @@ struct Violation {
     line: u32,
     column: u32,
     rule: &'static str,
-    message: &'static str,
+    message: String,
+}
+
+#[derive(Debug, Default, Clone, Copy)]
+struct RuleSettings {
+    no_eval: bool,
+    no_var: bool,
+    no_console_log: bool,
+}
+
+impl RuleSettings {
+    fn enabled(self, rule: RuleId) -> bool {
+        match rule {
+            RuleId::NoEval => self.no_eval,
+            RuleId::NoVar => self.no_var,
+            RuleId::NoConsoleLog => self.no_console_log,
+        }
+    }
+}
+
+#[derive(Debug, Default, Deserialize)]
+struct FileConfig {
+    #[serde(default)]
+    rules: FileRuleSettings,
+    #[serde(default)]
+    ignore: Vec<String>,
+}
+
+#[derive(Debug, Deserialize)]
+struct FileRuleSettings {
+    #[serde(default = "default_true")]
+    no_eval: bool,
+    #[serde(default = "default_true")]
+    no_var: bool,
+    #[serde(default = "default_true")]
+    no_console_log: bool,
+}
+
+impl Default for FileRuleSettings {
+    fn default() -> Self {
+        Self {
+            no_eval: true,
+            no_var: true,
+            no_console_log: true,
+        }
+    }
+}
+
+fn default_true() -> bool {
+    true
+}
+
+impl From<FileRuleSettings> for RuleSettings {
+    fn from(settings: FileRuleSettings) -> Self {
+        Self {
+            no_eval: settings.no_eval,
+            no_var: settings.no_var,
+            no_console_log: settings.no_console_log,
+        }
+    }
+}
+
+#[derive(Debug, Default)]
+struct Config {
+    rules: RuleSettings,
+    ignore_patterns: Vec<String>,
+}
+
+#[derive(Debug, Clone)]
+struct Cli {
+    root: PathBuf,
+    config_path: Option<PathBuf>,
+    ignore_path: Option<PathBuf>,
 }
 
 #[derive(Debug)]
@@ -61,91 +182,151 @@ impl LineIndex {
         let line_start = self.starts[line_idx];
         (line_idx as u32 + 1, offset.saturating_sub(line_start) + 1)
     }
-}
 
-struct LintContext<'a> {
-    path: Arc<PathBuf>,
-    lines: &'a LineIndex,
-    violations: Vec<Violation>,
-}
-
-impl<'a> LintContext<'a> {
-    fn push(&mut self, span: Span, rule: &'static str, message: &'static str) {
-        let (line, column) = self.lines.line_column(span.start);
-        self.violations.push(Violation {
-            path: Arc::clone(&self.path),
-            line,
-            column,
-            rule,
-            message,
-        });
+    fn line_count(&self) -> u32 {
+        self.starts.len() as u32
     }
 }
 
-impl<'a> Visit<'a> for LintContext<'_> {
-    fn visit_variable_declaration(&mut self, declaration: &VariableDeclaration<'a>) {
-        if declaration.kind == VariableDeclarationKind::Var {
-            self.push(
-                declaration.span,
-                "no-var",
-                "use let or const instead of var",
-            );
-        }
-        walk::walk_variable_declaration(self, declaration);
+#[derive(Debug, Clone, Copy)]
+struct LineRange {
+    start: u32,
+    end: u32,
+}
+
+#[derive(Debug, Default)]
+struct SuppressionSet {
+    all: Vec<LineRange>,
+    rules: [Vec<LineRange>; 3],
+}
+
+impl SuppressionSet {
+    fn is_suppressed(&self, rule: RuleId, line: u32) -> bool {
+        self.contains(&self.all, line) || self.contains(&self.rules[rule.index()], line)
     }
 
-    fn visit_call_expression(&mut self, call: &CallExpression<'a>) {
-        if is_eval_call(call) {
-            self.push(call.span, "no-eval", "avoid calling eval()");
+    fn contains(&self, ranges: &[LineRange], line: u32) -> bool {
+        if ranges.is_empty() {
+            return false;
         }
 
-        if is_console_log_call(call) {
-            self.push(call.span, "no-console-log", "avoid calling console.log()");
+        match ranges.binary_search_by(|range| {
+            if line < range.start {
+                Ordering::Greater
+            } else if line > range.end {
+                Ordering::Less
+            } else {
+                Ordering::Equal
+            }
+        }) {
+            Ok(_) => true,
+            Err(0) => false,
+            Err(idx) => ranges[idx - 1].end >= line,
+        }
+    }
+}
+
+#[derive(Debug, Default)]
+struct SuppressionBuilder {
+    all_open: Vec<u32>,
+    rule_open: [Vec<u32>; 3],
+    all: Vec<LineRange>,
+    rules: [Vec<LineRange>; 3],
+}
+
+impl SuppressionBuilder {
+    fn disable_line(&mut self, line: u32, rule: Option<RuleId>) {
+        self.push_range(line, line, rule);
+    }
+
+    fn disable_next_line(&mut self, line: u32, rule: Option<RuleId>) {
+        self.push_range(line.saturating_add(1), line.saturating_add(1), rule);
+    }
+
+    fn disable_from_line(&mut self, line: u32, rule: Option<RuleId>) {
+        let start = line.saturating_add(1);
+        match rule {
+            Some(rule) => self.rule_open[rule.index()].push(start),
+            None => self.all_open.push(start),
+        }
+    }
+
+    fn enable_from_line(&mut self, line: u32, rule: Option<RuleId>, max_line: u32) {
+        let end = line.min(max_line);
+        match rule {
+            Some(rule) => {
+                if let Some(start) = self.rule_open[rule.index()].pop() {
+                    self.push_range(start, end, Some(rule));
+                }
+            }
+            None => {
+                if let Some(start) = self.all_open.pop() {
+                    self.push_range(start, end, None);
+                }
+            }
+        }
+    }
+
+    fn finalize(mut self, max_line: u32) -> SuppressionSet {
+        for start in self.all_open.drain(..) {
+            self.all.push(LineRange {
+                start,
+                end: max_line,
+            });
+        }
+        for rule in RuleId::ALL {
+            for start in self.rule_open[rule.index()].drain(..) {
+                self.rules[rule.index()].push(LineRange {
+                    start,
+                    end: max_line,
+                });
+            }
         }
 
-        walk::walk_call_expression(self, call);
+        merge_ranges(&mut self.all);
+        for rule in RuleId::ALL {
+            merge_ranges(&mut self.rules[rule.index()]);
+        }
+
+        SuppressionSet {
+            all: self.all,
+            rules: self.rules,
+        }
+    }
+
+    fn push_range(&mut self, start: u32, end: u32, rule: Option<RuleId>) {
+        let range = LineRange { start, end };
+        match rule {
+            Some(rule) => self.rules[rule.index()].push(range),
+            None => self.all.push(range),
+        }
     }
 }
 
-fn is_eval_call(call: &CallExpression<'_>) -> bool {
-    matches!(&call.callee, Expression::Identifier(ident) if ident.name == "eval")
-}
-
-fn is_console_log_call(call: &CallExpression<'_>) -> bool {
-    match &call.callee {
-        Expression::StaticMemberExpression(member) => is_console_log_member(member),
-        _ => false,
-    }
-}
-
-fn is_console_log_member(member: &StaticMemberExpression<'_>) -> bool {
-    member.property.name == "log"
-        && matches!(&member.object, Expression::Identifier(ident) if ident.name == "console")
+#[derive(Debug, Clone, Copy)]
+enum DirectiveKind {
+    DisableLine,
+    DisableNextLine,
+    Disable,
+    Enable,
 }
 
 fn main() -> ExitCode {
-    let mut args = env::args_os();
-    let program = args.next().unwrap_or_default();
-    let Some(root) = args.next() else {
-        eprintln!(
-            "usage: {} <target-directory>",
-            Path::new(&program).display()
-        );
-        return ExitCode::from(2);
+    let cli = match parse_cli() {
+        Ok(Some(cli)) => cli,
+        Ok(None) => return ExitCode::SUCCESS,
+        Err(err) => {
+            eprintln!("{err}");
+            return ExitCode::from(2);
+        }
     };
 
-    if args.next().is_some() {
-        eprintln!("error: expected exactly one target directory");
+    if !cli.root.is_dir() {
+        eprintln!("error: target is not a directory: {}", cli.root.display());
         return ExitCode::from(2);
     }
 
-    let root = PathBuf::from(root);
-    if !root.is_dir() {
-        eprintln!("error: target is not a directory: {}", root.display());
-        return ExitCode::from(2);
-    }
-
-    match run(root) {
+    match run(cli) {
         Ok(violations) => {
             print_report(&violations);
             if violations.is_empty() {
@@ -161,22 +342,87 @@ fn main() -> ExitCode {
     }
 }
 
-fn run(root: PathBuf) -> io::Result<Vec<Violation>> {
+fn parse_cli() -> Result<Option<Cli>, String> {
+    let mut args = env::args_os();
+    let program = args.next().unwrap_or_default();
+    let mut root = None;
+    let mut config_path = None;
+    let mut ignore_path = None;
+
+    while let Some(arg) = args.next() {
+        match arg.to_str() {
+            Some("-h") | Some("--help") => {
+                print_usage(&program);
+                return Ok(None);
+            }
+            Some("--config") => {
+                let value = args
+                    .next()
+                    .ok_or_else(|| "error: --config requires a path".to_string())?;
+                config_path = Some(PathBuf::from(value));
+            }
+            Some("--ignore-file") => {
+                let value = args
+                    .next()
+                    .ok_or_else(|| "error: --ignore-file requires a path".to_string())?;
+                ignore_path = Some(PathBuf::from(value));
+            }
+            Some(flag) if flag.starts_with('-') => {
+                return Err(format!("error: unknown flag {flag}"));
+            }
+            _ => {
+                if root.is_some() {
+                    return Err("error: expected exactly one target directory".to_string());
+                }
+                root = Some(PathBuf::from(arg));
+            }
+        }
+    }
+
+    let Some(root) = root else {
+        print_usage(&program);
+        return Ok(None);
+    };
+
+    Ok(Some(Cli {
+        root,
+        config_path,
+        ignore_path,
+    }))
+}
+
+fn print_usage(program: &OsStr) {
+    eprintln!(
+        "usage: {} [--config PATH] [--ignore-file PATH] <target-directory>",
+        Path::new(program).display()
+    );
+}
+
+fn run(cli: Cli) -> io::Result<Vec<Violation>> {
+    let config = load_config(
+        &cli.root,
+        cli.config_path.as_deref(),
+        cli.ignore_path.as_deref(),
+    )?;
     let workers = thread::available_parallelism()
         .map_or(1, usize::from)
         .max(1);
     let (path_tx, path_rx) = bounded::<PathBuf>(workers * PATH_QUEUE_MULTIPLIER);
     let (result_tx, result_rx) = bounded::<Vec<Violation>>(workers * RESULT_QUEUE_MULTIPLIER);
 
-    let walker = thread::spawn(move || walk_directory(&root, &path_tx));
+    let root_for_walk = cli.root.clone();
+    let config_for_walk = config_ignore_matcher(&cli.root, &config.ignore_patterns)?;
+    let walker = thread::spawn(move || walk_directory(&root_for_walk, &config_for_walk, &path_tx));
     let mut worker_handles = Vec::with_capacity(workers);
 
+    let config = Arc::new(config);
     for _ in 0..workers {
         let path_rx: Receiver<PathBuf> = path_rx.clone();
         let result_tx: Sender<Vec<Violation>> = result_tx.clone();
+        let config = Arc::clone(&config);
         worker_handles.push(thread::spawn(move || {
             while let Ok(path) = path_rx.recv() {
-                let violations = lint_file(path);
+                let violations = lint_file(&path, &config);
                 if !violations.is_empty() && result_tx.send(violations).is_err() {
                     break;
                 }
@@ -216,7 +462,128 @@ fn run(root: PathBuf) -> io::Result<Vec<Violation>> {
     Ok(violations)
 }
 
-fn walk_directory(root: &Path, tx: &Sender<PathBuf>) -> io::Result<()> {
+fn load_config(
+    root: &Path,
+    config_path: Option<&Path>,
+    ignore_path: Option<&Path>,
+) -> io::Result<Config> {
+    let mut config = Config {
+        rules: RuleSettings {
+            no_eval: true,
+            no_var: true,
+            no_console_log: true,
+        },
+        ignore_patterns: vec!["node_modules/**".to_string(), ".git/**".to_string()],
+    };
+
+    let config_file = config_path
+        .map(PathBuf::from)
+        .unwrap_or_else(|| root.join(DEFAULT_CONFIG_FILE));
+    if config_file.is_file() {
+        let contents = fs::read_to_string(&config_file)?;
+        let file_config: FileConfig = serde_json::from_str(&contents).map_err(|err| {
+            io::Error::new(
+                io::ErrorKind::InvalidData,
+                format!("failed to parse {}: {err}", config_file.display()),
+            )
+        })?;
+        config.rules = file_config.rules.into();
+        config.ignore_patterns.extend(file_config.ignore);
+    }
+
+    let ignore_file = ignore_path
+        .map(PathBuf::from)
+        .unwrap_or_else(|| root.join(DEFAULT_IGNORE_FILE));
+    if ignore_file.is_file() {
+        let contents = fs::read_to_string(&ignore_file)?;
+        config.ignore_patterns.extend(parse_ignore_file(&contents));
+    }
+
+    Ok(config)
+}
+
+fn parse_ignore_file(contents: &str) -> Vec<String> {
+    let mut patterns = Vec::new();
+    for line in contents.lines() {
+        let trimmed = line.trim();
+        if trimmed.is_empty() || trimmed.starts_with('#') {
+            continue;
+        }
+        patterns.push(trimmed.to_string());
+    }
+    patterns
+}
+
+fn config_ignore_matcher(root: &Path, patterns: &[String]) -> io::Result<IgnoreMatcher> {
+    let mut builder = GlobSetBuilder::new();
+    for pattern in patterns {
+        add_ignore_pattern(&mut builder, pattern)?;
+    }
+    let matcher = if patterns.is_empty() {
+        None
+    } else {
+        Some(builder.build().map_err(|err| {
+            io::Error::new(
+                io::ErrorKind::InvalidData,
+                format!(
+                    "failed to compile ignore patterns for {}: {err}",
+                    root.display()
+                ),
+            )
+        })?)
+    };
+    Ok(IgnoreMatcher { matcher })
+}
+
+fn add_ignore_pattern(builder: &mut GlobSetBuilder, pattern: &str) -> io::Result<()> {
+    let trimmed = pattern
+        .trim()
+        .trim_start_matches("./")
+        .trim_end_matches('/');
+    if trimmed.is_empty() {
+        return Ok(());
+    }
+
+    add_glob(builder, trimmed)?;
+    if !trimmed.contains('/') {
+        add_glob(builder, &format!("**/{trimmed}"))?;
+        add_glob(builder, &format!("**/{trimmed}/**"))?;
+    }
+    Ok(())
+}
+
+fn add_glob(builder: &mut GlobSetBuilder, pattern: &str) -> io::Result<()> {
+    let glob = Glob::new(pattern).map_err(|err| {
+        io::Error::new(
+            io::ErrorKind::InvalidData,
+            format!("invalid ignore glob {pattern:?}: {err}"),
+        )
+    })?;
+    builder.add(glob);
+    Ok(())
+}
+
+#[derive(Clone)]
+struct IgnoreMatcher {
+    matcher: Option<GlobSet>,
+}
+
+impl IgnoreMatcher {
+    fn is_ignored(&self, root: &Path, path: &Path, _is_dir: bool) -> bool {
+        if is_ignored_builtin(path) {
+            return true;
+        }
+
+        let Some(matcher) = &self.matcher else {
+            return false;
+        };
+
+        let relative = path.strip_prefix(root).unwrap_or(path);
+        matcher.is_match(relative)
+    }
+}
+
+fn walk_directory(root: &Path, ignore: &IgnoreMatcher, tx: &Sender<PathBuf>) -> io::Result<()> {
     let mut stack = vec![root.to_path_buf()];
 
     while let Some(dir) = stack.pop() {
@@ -236,10 +603,13 @@ fn walk_directory(root: &Path, tx: &Sender<PathBuf>) -> io::Result<()> {
             };
 
             if file_type.is_dir() {
-                if !is_ignored_dir(&path) {
+                if !ignore.is_ignored(root, &path, true) {
                     stack.push(path);
                 }
-            } else if file_type.is_file() && is_supported_source(&path) {
+            } else if file_type.is_file()
+                && is_supported_source(&path)
+                && !ignore.is_ignored(root, &path, false)
+            {
                 if tx.send(path).is_err() {
                     return Ok(());
                 }
@@ -250,11 +620,13 @@ fn walk_directory(root: &Path, tx: &Sender<PathBuf>) -> io::Result<()> {
     Ok(())
 }
 
-fn is_ignored_dir(path: &Path) -> bool {
-    matches!(
-        path.file_name().and_then(|name| name.to_str()),
-        Some("node_modules" | ".git")
-    )
+fn is_ignored_builtin(path: &Path) -> bool {
+    path.components().any(|component| {
+        matches!(
+            component.as_os_str().to_str(),
+            Some("node_modules" | ".git")
+        )
+    })
 }
 
 fn is_supported_source(path: &Path) -> bool {
@@ -264,8 +636,8 @@ fn is_supported_source(path: &Path) -> bool {
     )
 }
 
-fn lint_file(path: PathBuf) -> Vec<Violation> {
-    let path = Arc::new(path);
+fn lint_file(path: &Path, config: &Config) -> Vec<Violation> {
+    let path = Arc::new(path.to_path_buf());
     let source = match fs::read_to_string(&*path) {
         Ok(source) => source,
         Err(_) => {
@@ -274,7 +646,7 @@ fn lint_file(path: PathBuf) -> Vec<Violation> {
                 line: 1,
                 column: 1,
                 rule: "io",
-                message: "failed to read source file as UTF-8",
+                message: "failed to read source file as UTF-8".to_string(),
             }]
         }
     };
@@ -282,27 +654,236 @@ fn lint_file(path: PathBuf) -> Vec<Violation> {
     let allocator = Allocator::default();
     let source_type = SourceType::from_path(&*path).unwrap_or_default();
     let parse_result = Parser::new(&allocator, &source, source_type).parse();
-
     let lines = LineIndex::new(&source);
+
+    if !parse_result.diagnostics.is_empty() {
+        return parse_diagnostics(&path, &lines, &parse_result.diagnostics);
+    }
+
+    let suppressions = build_suppressions(
+        &source,
+        &lines,
+        &parse_result.program.comments,
+        lines.line_count(),
+    );
     let mut context = LintContext {
         path: Arc::clone(&path),
         lines: &lines,
+        suppressions: &suppressions,
+        rules: config.rules,
         violations: Vec::new(),
     };
 
-    if !parse_result.diagnostics.is_empty() {
-        context.violations.push(Violation {
-            path,
-            line: 1,
-            column: 1,
-            rule: "parse",
-            message: "failed to parse source file",
-        });
-        return context.violations;
-    }
-
     context.visit_program(&parse_result.program);
     context.violations
+}
+
+fn parse_diagnostics(
+    path: &Arc<PathBuf>,
+    lines: &LineIndex,
+    diagnostics: &[oxc_diagnostics::OxcDiagnostic],
+) -> Vec<Violation> {
+    let mut violations = Vec::new();
+
+    for diagnostic in diagnostics.iter() {
+        let labels = &diagnostic.labels;
+        let (line, column) = labels
+            .as_slice()
+            .iter()
+            .find(|label| label.primary())
+            .or_else(|| labels.as_slice().first())
+            .map(|label| lines.line_column(label.offset()))
+            .unwrap_or((1, 1));
+
+        violations.push(Violation {
+            path: Arc::clone(path),
+            line,
+            column,
+            rule: "parse",
+            message: diagnostic.message.to_string(),
+        });
+    }
+
+    violations
+}
+
+struct LintContext<'a> {
+    path: Arc<PathBuf>,
+    lines: &'a LineIndex,
+    suppressions: &'a SuppressionSet,
+    rules: RuleSettings,
+    violations: Vec<Violation>,
+}
+
+impl<'a> LintContext<'a> {
+    fn push(&mut self, span: Span, rule: RuleId) {
+        if !self.rules.enabled(rule) {
+            return;
+        }
+        let (line, column) = self.lines.line_column(span.start);
+        if self.suppressions.is_suppressed(rule, line) {
+            return;
+        }
+        self.violations.push(Violation {
+            path: Arc::clone(&self.path),
+            line,
+            column,
+            rule: rule.as_str(),
+            message: rule.message().to_string(),
+        });
+    }
+}
+
+impl<'a> Visit<'a> for LintContext<'_> {
+    fn visit_variable_declaration(&mut self, declaration: &VariableDeclaration<'a>) {
+        if declaration.kind == VariableDeclarationKind::Var {
+            self.push(declaration.span, RuleId::NoVar);
+        }
+        walk::walk_variable_declaration(self, declaration);
+    }
+
+    fn visit_call_expression(&mut self, call: &CallExpression<'a>) {
+        if is_eval_call(call) {
+            self.push(call.span, RuleId::NoEval);
+        }
+
+        if is_console_log_call(call) {
+            self.push(call.span, RuleId::NoConsoleLog);
+        }
+
+        walk::walk_call_expression(self, call);
+    }
+}
+
+fn is_eval_call(call: &CallExpression<'_>) -> bool {
+    matches!(&call.callee, Expression::Identifier(ident) if ident.name == "eval")
+}
+
+fn is_console_log_call(call: &CallExpression<'_>) -> bool {
+    match &call.callee {
+        Expression::StaticMemberExpression(member) => is_console_log_member(member),
+        _ => false,
+    }
+}
+
+fn is_console_log_member(member: &StaticMemberExpression<'_>) -> bool {
+    member.property.name == "log"
+        && matches!(&member.object, Expression::Identifier(ident) if ident.name == "console")
+}
+
+fn build_suppressions(
+    source: &str,
+    lines: &LineIndex,
+    comments: &[Comment],
+    max_line: u32,
+) -> SuppressionSet {
+    let mut builder = SuppressionBuilder::default();
+
+    for comment in comments {
+        let line = lines.line_column(comment.span.start).0;
+        for directive in directives_for_comment(source, comment) {
+            match directive {
+                Directive {
+                    kind: DirectiveKind::DisableLine,
+                    rule,
+                } => builder.disable_line(line, rule),
+                Directive {
+                    kind: DirectiveKind::DisableNextLine,
+                    rule,
+                } => builder.disable_next_line(line, rule),
+                Directive {
+                    kind: DirectiveKind::Disable,
+                    rule,
+                } => builder.disable_from_line(line, rule),
+                Directive {
+                    kind: DirectiveKind::Enable,
+                    rule,
+                } => builder.enable_from_line(line, rule, max_line),
+            }
+        }
+    }
+
+    builder.finalize(max_line)
+}
+
+#[derive(Debug, Clone, Copy)]
+struct Directive {
+    kind: DirectiveKind,
+    rule: Option<RuleId>,
+}
+
+fn directives_for_comment(source: &str, comment: &Comment) -> Vec<Directive> {
+    let content = comment.content_span().source_text(source);
+    let mut directives = Vec::new();
+
+    for line in content.lines() {
+        let trimmed = line.trim().trim_start_matches('*').trim();
+        if !trimmed.starts_with("turbolint-") {
+            continue;
+        }
+
+        if let Some(rest) = trimmed.strip_prefix("turbolint-disable-next-line") {
+            directives.extend(parse_rule_targets(rest).into_iter().map(|rule| Directive {
+                kind: DirectiveKind::DisableNextLine,
+                rule,
+            }));
+        } else if let Some(rest) = trimmed.strip_prefix("turbolint-disable-line") {
+            directives.extend(parse_rule_targets(rest).into_iter().map(|rule| Directive {
+                kind: DirectiveKind::DisableLine,
+                rule,
+            }));
+        } else if let Some(rest) = trimmed.strip_prefix("turbolint-disable") {
+            directives.extend(parse_rule_targets(rest).into_iter().map(|rule| Directive {
+                kind: DirectiveKind::Disable,
+                rule,
+            }));
+        } else if let Some(rest) = trimmed.strip_prefix("turbolint-enable") {
+            directives.extend(parse_rule_targets(rest).into_iter().map(|rule| Directive {
+                kind: DirectiveKind::Enable,
+                rule,
+            }));
+        }
+    }
+
+    directives
+}
+
+fn parse_rule_targets(rest: &str) -> Vec<Option<RuleId>> {
+    let targets = rest
+        .split(|c: char| c == ',' || c.is_whitespace())
+        .map(str::trim)
+        .filter(|target| !target.is_empty())
+        .collect::<Vec<_>>();
+
+    if targets.is_empty() || targets.iter().any(|target| *target == "all") {
+        return vec![None];
+    }
+
+    targets
+        .into_iter()
+        .filter_map(RuleId::from_name)
+        .map(Some)
+        .collect()
+}
+
+fn merge_ranges(ranges: &mut Vec<LineRange>) {
+    if ranges.len() <= 1 {
+        return;
+    }
+
+    ranges.sort_unstable_by_key(|range| range.start);
+    let mut write = 0usize;
+    for read in 1..ranges.len() {
+        let current = ranges[read];
+        let last = &mut ranges[write];
+        if current.start <= last.end.saturating_add(1) {
+            last.end = last.end.max(current.end);
+        } else {
+            write += 1;
+            ranges[write] = current;
+        }
+    }
+    ranges.truncate(write + 1);
 }
 
 fn print_report(violations: &[Violation]) {

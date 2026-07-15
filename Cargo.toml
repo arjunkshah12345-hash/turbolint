@@ -8,8 +8,12 @@ repository = "https://gitlab.com/arjunkshah/turbolint"
 
 [dependencies]
 crossbeam-channel = "0.5"
+globset = "0.4"
 oxc_allocator = "0.140"
 oxc_ast = "0.140"
 oxc_ast_visit = "0.140"
+oxc_diagnostics = "0.140"
 oxc_parser = "0.140"
 oxc_span = "0.140"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
