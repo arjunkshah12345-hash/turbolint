@@ -9,6 +9,7 @@ repository = "https://gitlab.com/arjunkshah/turbolint"
 [dependencies]
 crossbeam-channel = "0.5"
 globset = "0.4"
+memmap2 = "0.9"
 oxc_allocator = "0.140"
 oxc_ast = "0.140"
 oxc_ast_visit = "0.140"

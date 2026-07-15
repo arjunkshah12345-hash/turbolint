@@ -2,6 +2,7 @@ use std::cmp::Ordering;
 use std::env;
 use std::ffi::OsStr;
 use std::fs;
+use std::fs::File;
 use std::io;
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
@@ -11,6 +12,7 @@ use std::time::Instant;
 
 use crossbeam_channel::{bounded, Receiver, Sender};
 use globset::{Glob, GlobSet, GlobSetBuilder};
+use memmap2::MmapOptions;
 use oxc_allocator::Allocator;
 use oxc_ast::ast::{
     CallExpression, Comment, Expression, StaticMemberExpression, VariableDeclaration,
@@ -192,17 +194,8 @@ impl LineIndex {
     }
 
     fn line_column(&self, offset: u32) -> (u32, u32) {
-        let line_idx = match self.starts.binary_search_by(|probe| {
-            if *probe <= offset {
-                Ordering::Less
-            } else {
-                Ordering::Greater
-            }
-        }) {
-            Ok(idx) => idx,
-            Err(0) => 0,
-            Err(idx) => idx - 1,
-        };
+        let line_idx = self.starts.partition_point(|&start| start <= offset);
+        let line_idx = line_idx.saturating_sub(1);
         let line_start = self.starts[line_idx];
         (line_idx as u32 + 1, offset.saturating_sub(line_start) + 1)
     }
@@ -700,7 +693,39 @@ fn is_supported_source(path: &Path) -> bool {
 
 fn lint_file(path: &Path, config: &Config, fix: bool) -> FileOutcome {
     let path = Arc::new(path.to_path_buf());
-    let source = match fs::read_to_string(&*path) {
+    let file = match File::open(&*path) {
+        Ok(file) => file,
+        Err(_) => {
+            return FileOutcome {
+                violations: vec![Violation {
+                    path,
+                    line: 1,
+                    column: 1,
+                    rule: "io",
+                    message: "failed to open source file".to_string(),
+                }],
+                fixed: false,
+            };
+        }
+    };
+
+    let mmap = match unsafe { MmapOptions::new().map(&file) } {
+        Ok(mmap) => mmap,
+        Err(_) => {
+            return FileOutcome {
+                violations: vec![Violation {
+                    path,
+                    line: 1,
+                    column: 1,
+                    rule: "io",
+                    message: "failed to memory-map source file".to_string(),
+                }],
+                fixed: false,
+            };
+        }
+    };
+
+    let source = match std::str::from_utf8(&mmap) {
         Ok(source) => source,
         Err(_) => {
             return FileOutcome {

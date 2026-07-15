@@ -38,6 +38,8 @@ Only `no-var` is auto-fixable. The other rules are report-only by design.
 - Streaming directory traversal: paths are pushed through a bounded channel,
   avoiding full-tree materialization.
 - Fixed worker pool: worker count is bounded by logical CPU availability.
+- Memory-mapped file reads: source files are mapped read-only and parsed without
+  copying the entire file into a new buffer.
 - Per-file memory lifetime: source text, line index, Oxc allocator, AST, and
   rule state are dropped immediately after each file is processed.
 - Bounded queues: the path and result queues provide backpressure under very
