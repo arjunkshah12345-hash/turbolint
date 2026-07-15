@@ -1,0 +1,15 @@
+[package]
+name = "turbolint"
+version = "0.1.0"
+edition = "2021"
+description = "Ultra-fast JavaScript/TypeScript linter CLI"
+license = "MIT"
+repository = "https://gitlab.com/arjunkshah/turbolint"
+
+[dependencies]
+crossbeam-channel = "0.5"
+oxc_allocator = "0.140"
+oxc_ast = "0.140"
+oxc_ast_visit = "0.140"
+oxc_parser = "0.140"
+oxc_span = "0.140"

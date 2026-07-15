@@ -1,0 +1,11 @@
+image: rust:1.88
+
+stages:
+  - test
+
+test:
+  stage: test
+  script:
+    - cargo fmt -- --check
+    - cargo test --locked
+    - cargo build --release --locked

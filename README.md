@@ -1,0 +1,35 @@
+# TurboLint
+
+Ultra-fast JavaScript/TypeScript linter CLI implemented in Rust on top of Oxc.
+
+## Build
+
+```sh
+cargo build --release
+```
+
+## Run
+
+```sh
+./target/release/turbolint ./src
+```
+
+TurboLint recursively scans `.js`, `.jsx`, `.ts`, and `.tsx` files while ignoring
+`node_modules` and `.git`. It exits with `1` when violations are found and `0`
+when the tree is clean.
+
+## Rules
+
+- `no-eval`: flags `eval(...)`
+- `no-var`: flags `var` declarations
+- `no-console-log`: flags `console.log(...)`
+
+## Architecture
+
+- Streaming directory traversal: paths are pushed through a bounded channel,
+  avoiding full-tree materialization.
+- Fixed worker pool: worker count is bounded by logical CPU availability.
+- Per-file memory lifetime: source text, line index, Oxc allocator, AST, and
+  rule state are dropped immediately after each file is processed.
+- Bounded queues: the path and result queues provide backpressure under very
+  large repositories to keep memory usage predictable.
