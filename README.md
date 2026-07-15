@@ -25,6 +25,11 @@ when the tree is clean.
 - `--json`: emit structured JSON output with scan stats and violations
 - `--fix`: apply safe autofixes for `no-var` by rewriting `var` to `let`
 
+## Website
+
+The repo also ships a static GitLab Pages site in [`site/`](site/index.html) with
+dark shadcn-inspired styling, command examples, and a product overview.
+
 ## Rules
 
 - `no-eval`: flags `eval(...)`
@@ -40,6 +45,8 @@ Only `no-var` is auto-fixable. The other rules are report-only by design.
 - Fixed worker pool: worker count is bounded by logical CPU availability.
 - Memory-mapped file reads: source files are mapped read-only and parsed without
   copying the entire file into a new buffer.
+- Parallel directory crawling: traversal uses the `ignore` crate's parallel walker
+  instead of a single recursive loop.
 - Per-file memory lifetime: source text, line index, Oxc allocator, AST, and
   rule state are dropped immediately after each file is processed.
 - Bounded queues: the path and result queues provide backpressure under very

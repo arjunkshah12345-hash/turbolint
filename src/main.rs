@@ -6,12 +6,16 @@ use std::fs::File;
 use std::io;
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
-use std::sync::Arc;
+use std::sync::{
+    atomic::{AtomicUsize, Ordering as AtomicOrdering},
+    Arc, Mutex,
+};
 use std::thread;
 use std::time::Instant;
 
 use crossbeam_channel::{bounded, Receiver, Sender};
 use globset::{Glob, GlobSet, GlobSetBuilder};
+use ignore::{DirEntry, WalkBuilder, WalkState};
 use memmap2::MmapOptions;
 use oxc_allocator::Allocator;
 use oxc_ast::ast::{
@@ -445,8 +449,8 @@ fn run(cli: Cli) -> io::Result<Report> {
     let (path_tx, path_rx) = bounded::<PathBuf>(workers * PATH_QUEUE_MULTIPLIER);
     let (result_tx, result_rx) = bounded::<FileOutcome>(workers * RESULT_QUEUE_MULTIPLIER);
 
-    let root_for_walk = cli.root.clone();
     let config_for_walk = config_ignore_matcher(&cli.root, &config.ignore_patterns)?;
+    let root_for_walk = cli.root.clone();
     let walker = thread::spawn(move || walk_directory(&root_for_walk, &config_for_walk, &path_tx));
     let mut worker_handles = Vec::with_capacity(workers);
 
@@ -637,42 +641,79 @@ impl IgnoreMatcher {
 }
 
 fn walk_directory(root: &Path, ignore: &IgnoreMatcher, tx: &Sender<PathBuf>) -> io::Result<usize> {
-    let mut stack = vec![root.to_path_buf()];
-    let mut files_scanned = 0usize;
+    let files_scanned = Arc::new(AtomicUsize::new(0));
+    let walker_error = Arc::new(Mutex::new(None::<io::Error>));
+    let root = root.to_path_buf();
+    let ignore = Arc::new(ignore.clone());
+    let tx = tx.clone();
 
-    while let Some(dir) = stack.pop() {
-        let entries = match fs::read_dir(&dir) {
-            Ok(entries) => entries,
-            Err(err) if err.kind() == io::ErrorKind::PermissionDenied => continue,
-            Err(err) => return Err(err),
-        };
+    let mut builder = WalkBuilder::new(&root);
+    builder.hidden(false);
+    builder.git_ignore(false);
+    builder.git_global(false);
+    builder.git_exclude(false);
+    builder.follow_links(false);
+    let parallel = builder.build_parallel();
 
-        for entry in entries {
-            let entry = entry?;
-            let path = entry.path();
-            let file_type = match entry.file_type() {
-                Ok(file_type) => file_type,
-                Err(err) if err.kind() == io::ErrorKind::PermissionDenied => continue,
-                Err(err) => return Err(err),
-            };
+    parallel.run(|| {
+        let tx = tx.clone();
+        let root = root.clone();
+        let ignore = Arc::clone(&ignore);
+        let files_scanned = Arc::clone(&files_scanned);
+        let walker_error = Arc::clone(&walker_error);
 
-            if file_type.is_dir() {
-                if !ignore.is_ignored(root, &path, true) {
-                    stack.push(path);
+        Box::new(move |result| match result {
+            Ok(entry) => handle_walk_entry(&root, &ignore, &tx, &files_scanned, entry),
+            Err(err) => {
+                let mut slot = walker_error.lock().expect("walker error mutex poisoned");
+                if slot.is_none() {
+                    *slot = Some(io::Error::new(io::ErrorKind::Other, err.to_string()));
                 }
-            } else if file_type.is_file()
-                && is_supported_source(&path)
-                && !ignore.is_ignored(root, &path, false)
-            {
-                files_scanned += 1;
-                if tx.send(path).is_err() {
-                    return Ok(files_scanned);
-                }
+                WalkState::Quit
             }
+        })
+    });
+
+    if let Some(err) = walker_error
+        .lock()
+        .expect("walker error mutex poisoned")
+        .take()
+    {
+        return Err(err);
+    }
+
+    Ok(files_scanned.load(AtomicOrdering::Relaxed))
+}
+
+fn handle_walk_entry(
+    root: &Path,
+    ignore: &IgnoreMatcher,
+    tx: &Sender<PathBuf>,
+    files_scanned: &Arc<AtomicUsize>,
+    entry: DirEntry,
+) -> WalkState {
+    let path = entry.path();
+    let file_type = match entry.file_type() {
+        Some(file_type) => file_type,
+        None => return WalkState::Continue,
+    };
+
+    if ignore.is_ignored(root, path, file_type.is_dir()) {
+        return if file_type.is_dir() {
+            WalkState::Skip
+        } else {
+            WalkState::Continue
+        };
+    }
+
+    if file_type.is_file() && is_supported_source(path) {
+        files_scanned.fetch_add(1, AtomicOrdering::Relaxed);
+        if tx.send(path.to_path_buf()).is_err() {
+            return WalkState::Quit;
         }
     }
 
-    Ok(files_scanned)
+    WalkState::Continue
 }
 
 fn is_ignored_builtin(path: &Path) -> bool {

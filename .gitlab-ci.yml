@@ -2,6 +2,7 @@ image: rust:1.88
 
 stages:
   - test
+  - pages
 
 test:
   stage: test
@@ -9,3 +10,16 @@ test:
     - cargo fmt -- --check
     - cargo test --locked
     - cargo build --release --locked
+
+pages:
+  stage: pages
+  image: alpine:3.20
+  script:
+    - rm -rf public
+    - mkdir -p public
+    - cp -R site/. public/
+  artifacts:
+    paths:
+      - public
+  only:
+    - main
