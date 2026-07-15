@@ -17,7 +17,8 @@ pages:
   script:
     - rm -rf public
     - mkdir -p public
-    - cp -R site/. public/
+    - cp site/index.html site/styles.css site/app.js public/
+    - cp -R site/assets site/docs public/
   artifacts:
     paths:
       - public

@@ -497,6 +497,13 @@ a {
   margin-top: 14px;
 }
 
+.docs-link-row {
+  display: flex;
+  gap: 12px;
+  margin-top: 16px;
+  flex-wrap: wrap;
+}
+
 .mini-card {
   border-radius: 16px;
   padding: 16px;

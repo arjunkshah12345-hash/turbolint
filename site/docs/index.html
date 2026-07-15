@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TurboLint Docs</title>
+    <meta
+      name="description"
+      content="TurboLint documentation for the CLI, rules, configuration, and deployment."
+    />
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <div class="backdrop-grid" aria-hidden="true"></div>
+      <header class="topbar">
+        <a class="brand" href="../">
+          <span class="brand-mark">T</span>
+          <span>
+            <strong>TurboLint Docs</strong>
+            <small>CLI, rules, and deploy notes</small>
+          </span>
+        </a>
+        <nav class="nav">
+          <a href="../">Home</a>
+          <a href="#cli">CLI</a>
+          <a href="#rules">Rules</a>
+          <a href="#deploy">Deploy</a>
+        </nav>
+      </header>
+
+      <main class="page docs-page">
+        <section class="section">
+          <div class="section-head">
+            <p class="eyebrow">DOCUMENTATION</p>
+            <h1 class="docs-title">What TurboLint does.</h1>
+            <p>
+              A fast Rust linter for JavaScript and TypeScript repositories. It scans in
+              parallel, memory-maps files, and keeps the rule surface intentionally small.
+            </p>
+          </div>
+        </section>
+
+        <section id="cli" class="section docs-block">
+          <h2>CLI</h2>
+          <div class="docs-list">
+            <div class="docs-item">
+              <code>turbolint ./src</code>
+              <p>Scan a directory recursively for `.js`, `.jsx`, `.ts`, and `.tsx` files.</p>
+            </div>
+            <div class="docs-item">
+              <code>turbolint --json ./src</code>
+              <p>Emit structured output for automation and CI.</p>
+            </div>
+            <div class="docs-item">
+              <code>turbolint --fix ./src</code>
+              <p>Apply safe `no-var` fixes in place.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="rules" class="section docs-block">
+          <h2>Rules</h2>
+          <div class="docs-list">
+            <div class="docs-item">
+              <strong>no-eval</strong>
+              <p>Flags direct `eval()` calls.</p>
+            </div>
+            <div class="docs-item">
+              <strong>no-var</strong>
+              <p>Flags `var` declarations. This is the only auto-fixable rule.</p>
+            </div>
+            <div class="docs-item">
+              <strong>no-console-log</strong>
+              <p>Flags `console.log(...)` calls.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="deploy" class="section docs-block">
+          <h2>Deployment</h2>
+          <div class="docs-item docs-callout">
+            <p>
+              The public source lives in GitLab. The live marketing site is deployed from
+              the `site/` directory and is intended to be served at
+              <code>turbolint.ideatr.dev</code>.
+            </p>
+            <p>
+              The GitLab repository is public. The custom domain is attached on the hosting
+              side once DNS points at the deployment target.
+            </p>
+          </div>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

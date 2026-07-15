@@ -27,8 +27,10 @@ when the tree is clean.
 
 ## Website
 
-The repo also ships a static GitLab Pages site in [`site/`](site/index.html) with
-dark shadcn-inspired styling, command examples, and a product overview.
+The repo also ships a static marketing/docs site in [`site/`](site/index.html)
+with dark shadcn-inspired styling, command examples, and a product overview.
+The live hostname is `turbolint.ideatr.dev`; GitLab hosts the public source and
+docs, while Vercel serves the live site.
 
 ## Rules
 
@@ -53,3 +55,9 @@ Only `no-var` is auto-fixable. The other rules are report-only by design.
   large repositories to keep memory usage predictable.
 - Single-pass file counting: the directory walker records scanned files while
   streaming paths to workers.
+
+## Deployment
+
+- Public source repo: `gitlab.com/arjunkshah/turbolint`
+- Live site: `turbolint.ideatr.dev`
+- Docs: `site/docs/`
