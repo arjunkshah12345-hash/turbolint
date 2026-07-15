@@ -7,6 +7,7 @@ use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 use std::sync::Arc;
 use std::thread;
+use std::time::Instant;
 
 use crossbeam_channel::{bounded, Receiver, Sender};
 use globset::{Glob, GlobSet, GlobSetBuilder};
@@ -18,7 +19,7 @@ use oxc_ast::ast::{
 use oxc_ast_visit::{walk, Visit};
 use oxc_parser::Parser;
 use oxc_span::{SourceType, Span};
-use serde::Deserialize;
+use serde::{Deserialize, Serialize};
 
 const PATH_QUEUE_MULTIPLIER: usize = 8;
 const RESULT_QUEUE_MULTIPLIER: usize = 16;
@@ -76,6 +77,13 @@ struct Violation {
     column: u32,
     rule: &'static str,
     message: String,
+}
+
+#[derive(Debug, Default, Clone, Serialize)]
+struct ScanStats {
+    files: usize,
+    violations: usize,
+    elapsed_ms: u128,
 }
 
 #[derive(Debug, Default, Clone, Copy)]
@@ -148,6 +156,7 @@ struct Cli {
     root: PathBuf,
     config_path: Option<PathBuf>,
     ignore_path: Option<PathBuf>,
+    json: bool,
 }
 
 #[derive(Debug)]
@@ -327,9 +336,9 @@ fn main() -> ExitCode {
     }
 
     match run(cli) {
-        Ok(violations) => {
-            print_report(&violations);
-            if violations.is_empty() {
+        Ok(report) => {
+            print_report(&report);
+            if report.violations.is_empty() {
                 ExitCode::SUCCESS
             } else {
                 ExitCode::from(1)
@@ -348,6 +357,7 @@ fn parse_cli() -> Result<Option<Cli>, String> {
     let mut root = None;
     let mut config_path = None;
     let mut ignore_path = None;
+    let mut json = false;
 
     while let Some(arg) = args.next() {
         match arg.to_str() {
@@ -366,6 +376,9 @@ fn parse_cli() -> Result<Option<Cli>, String> {
                     .next()
                     .ok_or_else(|| "error: --ignore-file requires a path".to_string())?;
                 ignore_path = Some(PathBuf::from(value));
+            }
+            Some("--json") => {
+                json = true;
             }
             Some(flag) if flag.starts_with('-') => {
                 return Err(format!("error: unknown flag {flag}"));
@@ -388,22 +401,31 @@ fn parse_cli() -> Result<Option<Cli>, String> {
         root,
         config_path,
         ignore_path,
+        json,
     }))
 }
 
 fn print_usage(program: &OsStr) {
     eprintln!(
-        "usage: {} [--config PATH] [--ignore-file PATH] <target-directory>",
+        "usage: {} [--config PATH] [--ignore-file PATH] [--json] <target-directory>",
         Path::new(program).display()
     );
 }
 
-fn run(cli: Cli) -> io::Result<Vec<Violation>> {
+#[derive(Debug)]
+struct Report {
+    violations: Vec<Violation>,
+    stats: ScanStats,
+    json: bool,
+}
+
+fn run(cli: Cli) -> io::Result<Report> {
     let config = load_config(
         &cli.root,
         cli.config_path.as_deref(),
         cli.ignore_path.as_deref(),
     )?;
+    let started = Instant::now();
     let workers = thread::available_parallelism()
         .map_or(1, usize::from)
         .max(1);
@@ -458,8 +480,18 @@ fn run(cli: Cli) -> io::Result<Vec<Violation>> {
             .then(a.rule.cmp(b.rule))
     });
 
-    walk_result?;
-    Ok(violations)
+    let files_scanned = walk_result?;
+    let stats = ScanStats {
+        files: files_scanned,
+        violations: violations.len(),
+        elapsed_ms: started.elapsed().as_millis(),
+    };
+
+    Ok(Report {
+        violations,
+        stats,
+        json: cli.json,
+    })
 }
 
 fn load_config(
@@ -583,8 +615,9 @@ impl IgnoreMatcher {
     }
 }
 
-fn walk_directory(root: &Path, ignore: &IgnoreMatcher, tx: &Sender<PathBuf>) -> io::Result<()> {
+fn walk_directory(root: &Path, ignore: &IgnoreMatcher, tx: &Sender<PathBuf>) -> io::Result<usize> {
     let mut stack = vec![root.to_path_buf()];
+    let mut files_scanned = 0usize;
 
     while let Some(dir) = stack.pop() {
         let entries = match fs::read_dir(&dir) {
@@ -610,14 +643,15 @@ fn walk_directory(root: &Path, ignore: &IgnoreMatcher, tx: &Sender<PathBuf>) -> 
                 && is_supported_source(&path)
                 && !ignore.is_ignored(root, &path, false)
             {
+                files_scanned += 1;
                 if tx.send(path).is_err() {
-                    return Ok(());
+                    return Ok(files_scanned);
                 }
             }
         }
     }
 
-    Ok(())
+    Ok(files_scanned)
 }
 
 fn is_ignored_builtin(path: &Path) -> bool {
@@ -886,14 +920,25 @@ fn merge_ranges(ranges: &mut Vec<LineRange>) {
     ranges.truncate(write + 1);
 }
 
-fn print_report(violations: &[Violation]) {
-    if violations.is_empty() {
-        println!("TurboLint: clean");
+fn print_report(report: &Report) {
+    if report.json {
+        print_json_report(report);
         return;
     }
 
-    println!("TurboLint: found {} violation(s)\n", violations.len());
-    for violation in violations {
+    if report.violations.is_empty() {
+        println!(
+            "TurboLint: clean - {} files scanned in {} ms",
+            report.stats.files, report.stats.elapsed_ms
+        );
+        return;
+    }
+
+    println!(
+        "TurboLint: found {} violation(s) in {} files ({} ms)\n",
+        report.stats.violations, report.stats.files, report.stats.elapsed_ms
+    );
+    for violation in &report.violations {
         println!(
             "{}:{}:{}  {:<16} {}",
             violation.path.display(),
@@ -903,4 +948,53 @@ fn print_report(violations: &[Violation]) {
             violation.message
         );
     }
+
+    println!(
+        "\nTurboLint summary: {} file(s), {} issue(s), {} ms",
+        report.stats.files, report.stats.violations, report.stats.elapsed_ms
+    );
+}
+
+fn print_json_report(report: &Report) {
+    #[derive(Serialize)]
+    struct JsonViolation {
+        file: String,
+        line: u32,
+        column: u32,
+        rule: &'static str,
+        message: String,
+    }
+
+    #[derive(Serialize)]
+    struct JsonReport<'a> {
+        clean: bool,
+        files_scanned: usize,
+        violations: &'a [JsonViolation],
+        stats: &'a ScanStats,
+    }
+
+    let json_violations: Vec<JsonViolation> = report
+        .violations
+        .iter()
+        .map(|violation| JsonViolation {
+            file: violation.path.display().to_string(),
+            line: violation.line,
+            column: violation.column,
+            rule: violation.rule,
+            message: violation.message.clone(),
+        })
+        .collect();
+
+    let output = JsonReport {
+        clean: report.violations.is_empty(),
+        files_scanned: report.stats.files,
+        violations: &json_violations,
+        stats: &report.stats,
+    };
+
+    println!(
+        "{}",
+        serde_json::to_string_pretty(&output)
+            .unwrap_or_else(|err| format!("{{\"error\":\"failed to serialize report: {}\"}}", err))
+    );
 }

@@ -18,6 +18,12 @@ TurboLint recursively scans `.js`, `.jsx`, `.ts`, and `.tsx` files while ignorin
 `node_modules` and `.git`. It exits with `1` when violations are found and `0`
 when the tree is clean.
 
+## Options
+
+- `--config PATH`: load rule toggles and extra ignore patterns from a JSON file
+- `--ignore-file PATH`: load extra ignore globs from a text file
+- `--json`: emit structured JSON output with scan stats and violations
+
 ## Rules
 
 - `no-eval`: flags `eval(...)`
@@ -33,3 +39,5 @@ when the tree is clean.
   rule state are dropped immediately after each file is processed.
 - Bounded queues: the path and result queues provide backpressure under very
   large repositories to keep memory usage predictable.
+- Single-pass file counting: the directory walker records scanned files while
+  streaming paths to workers.
