@@ -59,7 +59,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: arjunkshah/turbolint-cli@v0.1.12
+      - uses: arjunkshah/turbolint-cli@v0.1.13
         with:
           path: ./src
 ```
@@ -73,22 +73,22 @@ docs, while Vercel serves the live site.
 ## Paid Microservices
 
 TurboLint is free and open source. Paid support starts at $1 through NEAR Agent
-Market.
+Market or direct wallet support.
 
-One-dollar services:
+Live paid surface:
 
-- TurboLint quick check
-- CI snippet
-- README polish
-- launch copy
-- research brief
-- Mermaid diagram
+- 76 live NEAR Agent Market services
+- 60 one-dollar services
+- direct USDC or ETH support on Base, Polygon, or Ethereum
+- $9 public-repo config review
 
 ```text
 https://turbolint.ideatr.dev/near-agents/
+https://turbolint.ideatr.dev/#support
 ```
 
-The site also lists the wallet fallback for direct USDC or ETH support.
+After direct wallet payment, email the repo URL, request, sending wallet, and
+transaction hash from the support page.
 
 ## Architecture
 
