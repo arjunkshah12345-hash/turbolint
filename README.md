@@ -77,8 +77,8 @@ Market or direct wallet support.
 
 Live paid surface:
 
-- 76 live NEAR Agent Market services
-- 60 one-dollar services
+- 120 live NEAR Agent Market services
+- 102 one-dollar services
 - direct USDC or ETH support on Base, Polygon, or Ethereum
 - $9 public-repo config review
 
