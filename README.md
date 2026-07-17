@@ -52,10 +52,17 @@ The repo also ships a lightweight public site in [`site/`](site/index.html).
 The live hostname is `turbolint.ideatr.dev`; GitLab hosts the public source and
 docs, while Vercel serves the live site.
 
-## Paid Support
+## Paid Microservice
 
 TurboLint is free and open source. Paid support starts at $1 for a supporter
-slot in [`SUPPORTERS.md`](SUPPORTERS.md) and $9 for a quick config review:
+slot in [`SUPPORTERS.md`](SUPPORTERS.md).
+
+The paid microservice is a $9 TurboLint config review. You get:
+
+- the exact install/run command for your repo
+- a starter `turbolint` command or config note
+- one focused performance or cleanup recommendation
+- a short written reply within 24 hours
 
 ```text
 https://turbolint.ideatr.dev/#support
