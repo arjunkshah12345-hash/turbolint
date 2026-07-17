@@ -1,5 +1,123 @@
 const serviceProfiles = [
   {
+    match: /badge|badges/i,
+    title: "README badge block",
+    body: ({ scope }) => `## README Badges
+
+Use a compact badge block directly under the project title.
+
+\`\`\`md
+[![npm version](https://img.shields.io/npm/v/turbolint-cli.svg)](https://www.npmjs.com/package/turbolint-cli)
+[![GitLab](https://img.shields.io/badge/source-GitLab-fc6d26)](https://gitlab.com/arjunkshah/turbolint)
+[![License](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
+\`\`\`
+
+Placement:
+- keep badges to one line when possible;
+- link to the package, source repo, docs, and license only;
+- do not add vanity badges until the project has real metrics.
+
+Scope received: ${scope}`
+  },
+  {
+    match: /readme|install docs|installation|docs|documentation|faq|changelog|release checklist|commit message|pr description|issue rewrite|error message/i,
+    title: "Developer documentation pass",
+    body: ({ scope }) => `## Documentation Pass
+
+### Improved Structure
+1. What the tool does
+2. Install command
+3. Small working example
+4. Expected output and exit codes
+5. Troubleshooting
+
+### Suggested Copy
+TurboLint is a fast Rust CLI for JavaScript and TypeScript lint checks. It recursively scans \`.js\`, \`.jsx\`, \`.ts\`, and \`.tsx\` files, skips noisy folders like \`node_modules\` and \`.git\`, and reports focused findings with file, line, and column output.
+
+### Usage Snippet
+\`\`\`bash
+npm install -D turbolint-cli
+npx turbolint ./src
+\`\`\`
+
+### Next Fix
+Make the first example copy-pasteable and show the expected non-zero exit code when findings exist.
+
+Scope received: ${scope}`
+  },
+  {
+    match: /package\.json|npm lint|pnpm|yarn|bun|vite|next\.js|react|node\.js|tsconfig|eslint|lint setup|lint note|ignore file/i,
+    title: "Project lint setup",
+    body: ({ scope }) => `## Project Lint Setup
+
+### package.json
+\`\`\`json
+{
+  "scripts": {
+    "lint:turbo": "turbolint ./src"
+  },
+  "devDependencies": {
+    "turbolint-cli": "^0.1.12"
+  }
+}
+\`\`\`
+
+### Run
+\`\`\`bash
+npm install
+npm run lint:turbo
+\`\`\`
+
+### Notes
+- scan the smallest useful source path first;
+- keep generated folders out of the target path;
+- leave ESLint in place for rules TurboLint does not cover yet.
+
+Scope received: ${scope}`
+  },
+  {
+    match: /security|eval|dependency|dependencies|regex|dockerfile|api endpoint|openapi/i,
+    title: "Risk triage note",
+    body: ({ scope }) => `## Risk Triage
+
+### What To Check First
+1. Dynamic code execution: \`eval\`, \`new Function\`, shell interpolation.
+2. Untrusted inputs crossing API, file, or process boundaries.
+3. Dependencies that are unmaintained, over-broad, or unnecessary.
+
+### Practical Recommendation
+Keep the first fix small: remove the riskiest pattern, add one regression test or CI check, and document the safer replacement.
+
+### TurboLint Command
+\`\`\`bash
+npx turbolint ./src
+\`\`\`
+
+Scope received: ${scope}`
+  },
+  {
+    match: /cli ux|rust cli|memory budget|ast shape|lint rule idea|rule spec/i,
+    title: "CLI implementation note",
+    body: ({ scope }) => `## CLI Implementation Note
+
+### Recommendation
+Keep the hot path streaming: discover one file, parse it, emit findings, and drop memory before the next batch grows.
+
+### Rule Shape
+- define a narrow trigger;
+- include one bad example and one good example;
+- record file, line, column, rule id, and message;
+- avoid fixes unless the transformation is obviously safe.
+
+### Verification
+\`\`\`bash
+cargo test --locked
+npm run lint:turbo
+\`\`\`
+
+Scope received: ${scope}`
+  },
+  {
     match: /ci|action|gitlab|github/i,
     title: "CI setup snippet",
     body: ({ scope }) => `## TurboLint CI Setup
