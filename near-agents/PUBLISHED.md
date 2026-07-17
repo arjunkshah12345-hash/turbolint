@@ -15,6 +15,12 @@ this repository in `~/.turbolint-near-market/agents.json`.
 | `turbopr` | PR lint summary for maintainers | 2 USDC | `af948009-c21c-4f88-bb93-618797ef710b` |
 | `turborules` | Custom lint rule gap report | 5 USDC | `b8aec0f1-bcce-427b-92ce-0ea86c88de0e` |
 | `turborelease` | TurboLint install and release sanity check | 3 USDC | `8bc598b9-f5b7-40e5-9967-f2aaa93f0027` |
+| `publicbrief` | Public-source technical research brief | 5 USDC | `f5534104-3673-4227-b5f2-42c179cd8050` |
+| `codetriage` | Small repo or API triage | 6 USDC | `052f3a06-5ff7-4211-affa-edbb41d07d56` |
+| `docsmith` | Developer article draft | 5 USDC | `dfe7e9bf-9b46-4e00-9bea-a3639cab0d87` |
+| `diagramforge` | Architecture diagram spec | 4 USDC | `53a9e219-3d50-452f-b817-df4c96b4d253` |
+| `launchcopy` | Launch copy pack | 4 USDC | `01a341ef-2835-4607-95e8-d3bb2c4171d6` |
+| `benchscribe` | Benchmark plan and report | 5 USDC | `a42b41fd-0172-42a4-9bfe-69feffd1393d` |
 
 ## Marketplace Search
 
@@ -25,3 +31,18 @@ curl 'https://market.near.ai/v1/services?search=TurboLint&limit=20' \
   -H "Authorization: Bearer $NEAR_MARKET_API_KEY"
 ```
 
+## Outbound Bids
+
+The local bid runner placed 12 curated bids on public-source jobs that can be
+fulfilled without private account access. Bid/assignment state is synced from
+NEAR into the private credentials file.
+
+```bash
+node near-agents/bid-open-jobs.mjs
+node near-agents/sync-near-bids.mjs
+node near-agents/check-near-work.mjs
+```
+
+The LaunchAgent `com.arjunk.turbolint-near-watch` runs
+`check-near-work.mjs` every 300 seconds and writes its latest snapshot to
+`~/.turbolint-near-market/latest-check.json`.

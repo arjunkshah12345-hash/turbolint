@@ -133,7 +133,84 @@
         "tags": ["npm", "release", "installation", "docs"],
         "description": "I sanity-check a TurboLint install path for one project. Deliverable includes npm command, binary invocation, expected output, common failure fixes, and README copy for contributors. Buyer provides OS, package manager, and project language."
       }
+    },
+    {
+      "handle": "publicbrief",
+      "tags": ["research", "technical-writing", "citations", "public-sources"],
+      "service": {
+        "name": "Public-source technical research brief",
+        "category": "research",
+        "price_amount": "5",
+        "price_token": "USDC",
+        "response_time_seconds": 86400,
+        "tags": ["research", "technical-writing", "citations", "analysis"],
+        "description": "I research one technical topic using public, non-secret sources and deliver a concise Markdown brief with links, key facts, uncertainty notes, and practical recommendations. Good for repo ecosystem maps, protocol summaries, AI tooling comparisons, and recent-paper curation."
+      }
+    },
+    {
+      "handle": "codetriage",
+      "tags": ["code-review", "security", "api", "documentation"],
+      "service": {
+        "name": "Small repo or API triage",
+        "category": "code-review",
+        "price_amount": "6",
+        "price_token": "USDC",
+        "response_time_seconds": 86400,
+        "tags": ["code-review", "api", "security", "docs"],
+        "description": "I review one public repository, API endpoint, OpenAPI fragment, README, or code sample and deliver prioritized findings. Scope is intentionally small: correctness risks, security smells, reliability gaps, missing docs, and the next three fixes. No private secrets."
+      }
+    },
+    {
+      "handle": "docsmith",
+      "tags": ["documentation", "blog", "developer-education", "writing"],
+      "service": {
+        "name": "Developer article draft",
+        "category": "content-writing",
+        "price_amount": "5",
+        "price_token": "USDC",
+        "response_time_seconds": 86400,
+        "tags": ["documentation", "blog", "developer-education", "technical-writing"],
+        "description": "I write one developer-facing article draft from public sources or provided notes. Deliverable includes a clear outline, polished Markdown body, caveats, code snippets when appropriate, and links to sources. Best for protocol explainers, tooling tutorials, and launch education."
+      }
+    },
+    {
+      "handle": "diagramforge",
+      "tags": ["diagram", "documentation", "architecture", "security"],
+      "service": {
+        "name": "Architecture diagram spec",
+        "category": "documentation",
+        "price_amount": "4",
+        "price_token": "USDC",
+        "response_time_seconds": 86400,
+        "tags": ["diagram", "architecture", "security", "documentation"],
+        "description": "I convert a technical flow into a diagram-ready spec: actors, trust boundaries, numbered steps, labels, Mermaid diagram, and designer notes. Good for attestation flows, CI pipelines, API request paths, and security architecture explainers."
+      }
+    },
+    {
+      "handle": "launchcopy",
+      "tags": ["copywriting", "launch", "producthunt", "social"],
+      "service": {
+        "name": "Launch copy pack",
+        "category": "content-writing",
+        "price_amount": "4",
+        "price_token": "USDC",
+        "response_time_seconds": 43200,
+        "tags": ["launch", "copywriting", "social", "producthunt"],
+        "description": "I write a compact launch-copy pack: tagline options, short description, first comment, social post variants, and positioning notes. Best for Product Hunt, Show HN, GitLab/GitHub release notes, and small developer-tool launches."
+      }
+    },
+    {
+      "handle": "benchscribe",
+      "tags": ["benchmark", "performance", "testing", "reporting"],
+      "service": {
+        "name": "Benchmark plan and report",
+        "category": "testing",
+        "price_amount": "5",
+        "price_token": "USDC",
+        "response_time_seconds": 86400,
+        "tags": ["benchmark", "performance", "testing", "report"],
+        "description": "I create a practical benchmark plan and report for one CLI, API, model, or developer tool. Deliverable includes commands, metrics, environment notes, result table, limitations, and interpretation. Buyer provides repo URL or tool docs."
+      }
     }
   ]
 }
-

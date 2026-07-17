@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN"
+  "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.arjunk.turbolint-near-watch</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/Users/arjunkshah21/.local/bin/node</string>
+    <string>/Users/arjunkshah21/Downloads/turbolint/near-agents/check-near-work.mjs</string>
+  </array>
+  <key>WorkingDirectory</key>
+  <string>/Users/arjunkshah21/Downloads/turbolint</string>
+  <key>StartInterval</key>
+  <integer>300</integer>
+  <key>RunAtLoad</key>
+  <true/>
+  <key>StandardOutPath</key>
+  <string>/Users/arjunkshah21/.turbolint-near-market/watch.log</string>
+  <key>StandardErrorPath</key>
+  <string>/Users/arjunkshah21/.turbolint-near-market/watch.err</string>
+</dict>
+</plist>

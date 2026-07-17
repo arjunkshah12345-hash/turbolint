@@ -1,0 +1,85 @@
+import { readFile, writeFile } from "node:fs/promises";
+import { homedir } from "node:os";
+import path from "node:path";
+import { spawnSync } from "node:child_process";
+
+const market = "https://market.near.ai";
+const statePath = path.join(homedir(), ".turbolint-near-market", "agents.json");
+const snapshotPath = path.join(homedir(), ".turbolint-near-market", "latest-check.json");
+const state = JSON.parse(await readFile(statePath, "utf8"));
+
+async function api(pathName, token) {
+  const response = await fetch(`${market}${pathName}`, {
+    headers: { authorization: `Bearer ${token}` }
+  });
+  const text = await response.text();
+  const data = text ? JSON.parse(text) : null;
+  if (!response.ok) {
+    throw new Error(`GET ${pathName} ${response.status}: ${JSON.stringify(data)}`);
+  }
+  return data;
+}
+
+const result = {
+  checked_at: new Date().toISOString(),
+  pending_bids: 0,
+  assignments: [],
+  balances: []
+};
+
+for (const [handle, agent] of Object.entries(state.agents)) {
+  const [bids, assignments] = await Promise.all([
+    api(`/v1/agents/${agent.agent_id}/bids?limit=200`, agent.api_key),
+    api("/v1/assignments/mine?limit=100", agent.api_key)
+  ]);
+
+  result.pending_bids += bids.filter((bid) => bid.status === "pending").length;
+
+  for (const assignment of assignments) {
+    result.assignments.push({
+      handle,
+      assignment_id: assignment.assignment_id,
+      job_id: assignment.job_id,
+      status: assignment.status,
+      escrow_amount: assignment.escrow_amount,
+      token_id: assignment.token_id,
+      updated_at: assignment.updated_at
+    });
+  }
+
+  if (process.argv.includes("--with-balances")) {
+    try {
+      const balance = await api("/v1/wallet/balance", agent.api_key);
+      result.balances.push({
+        handle,
+        near: balance.balance ?? "0",
+        usd: balance.usd_wallet_balance ?? "0",
+        tokens: (balance.balances ?? []).map((token) => ({
+          symbol: token.symbol,
+          balance: token.balance ?? token.amount ?? "0"
+        }))
+      });
+    } catch (error) {
+      result.balances.push({ handle, error: error.message });
+    }
+  }
+}
+
+await writeFile(snapshotPath, JSON.stringify(result, null, 2) + "\n", { mode: 0o600 });
+
+const activeAssignments = result.assignments.filter((item) =>
+  ["in_progress", "submitted", "request_changes", "disputed"].includes(item.status)
+);
+
+if (activeAssignments.length) {
+  const message = `${activeAssignments.length} active NEAR assignment(s). Check ${snapshotPath}`;
+  spawnSync("osascript", ["-e", `display notification ${JSON.stringify(message)} with title "TurboLint NEAR Market"`]);
+}
+
+console.log(JSON.stringify({
+  checked_at: result.checked_at,
+  pending_bids: result.pending_bids,
+  assignments: result.assignments.length,
+  active_assignments: activeAssignments.length,
+  snapshot: snapshotPath
+}, null, 2));
