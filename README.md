@@ -1,24 +1,42 @@
 # TurboLint
 
-Ultra-fast JavaScript/TypeScript linter CLI implemented in Rust on top of Oxc.
+TurboLint is a fast Rust CLI for JavaScript and TypeScript linting.
 
-## Build
+## Install
+
+```sh
+npm install turbolint-cli
+```
+
+Then run the published binary:
+
+```sh
+turbolint ./src
+```
+
+## What it does
+
+- Recursively scans `.js`, `.jsx`, `.ts`, and `.tsx` files
+- Ignores `node_modules` and `.git`
+- Flags `eval()`, `var`, and `console.log()`
+- Exits `1` when violations are found, `0` when the tree is clean
+
+## Build the native binary
 
 ```sh
 cargo build --release
 ```
 
-## Run
+## Run locally
 
 ```sh
 ./target/release/turbolint ./src
 ```
 
-TurboLint recursively scans `.js`, `.jsx`, `.ts`, and `.tsx` files while ignoring
-`node_modules` and `.git`. It exits with `1` when violations are found and `0`
-when the tree is clean.
+The npm package ships the same command name and falls back to a local Cargo build
+if a native binary is not already present.
 
-## Options
+## Flags
 
 - `--config PATH`: load rule toggles and extra ignore patterns from a JSON file
 - `--ignore-file PATH`: load extra ignore globs from a text file
@@ -27,18 +45,18 @@ when the tree is clean.
 
 ## Website
 
-The repo also ships a static marketing/docs site in [`site/`](site/index.html)
-with dark shadcn-inspired styling, command examples, and a product overview.
+The repo also ships a lightweight public site in [`site/`](site/index.html).
 The live hostname is `turbolint.ideatr.dev`; GitLab hosts the public source and
 docs, while Vercel serves the live site.
 
-## Rules
+## Paid Support
 
-- `no-eval`: flags `eval(...)`
-- `no-var`: flags `var` declarations
-- `no-console-log`: flags `console.log(...)`
+TurboLint is free and open source. Paid support starts at $1 for a supporter
+slot and $9 for a quick config review:
 
-Only `no-var` is auto-fixable. The other rules are report-only by design.
+```text
+https://turbolint.ideatr.dev/#support
+```
 
 ## Architecture
 
@@ -55,6 +73,16 @@ Only `no-var` is auto-fixable. The other rules are report-only by design.
   large repositories to keep memory usage predictable.
 - Single-pass file counting: the directory walker records scanned files while
   streaming paths to workers.
+
+## Release
+
+Install it from npm with:
+
+```sh
+npm install turbolint-cli
+```
+
+That gives you the same `turbolint` command used by the native build.
 
 ## Deployment
 

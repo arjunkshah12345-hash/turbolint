@@ -6,189 +6,173 @@
     <title>TurboLint</title>
     <meta
       name="description"
-      content="TurboLint is a fast Rust linter for JavaScript and TypeScript with streaming traversal, zero-copy file reads, and safe autofix support."
+      content="TurboLint is a fast Rust linter for JavaScript and TypeScript with streaming traversal and safe autofix support."
     />
     <link rel="stylesheet" href="./styles.css" />
     <script type="module" src="./app.js"></script>
   </head>
   <body>
-    <div class="shell">
-      <div class="backdrop-grid" aria-hidden="true"></div>
-
+    <div class="page-shell">
       <header class="topbar">
         <a class="brand" href="#top" aria-label="TurboLint home">
           <span class="brand-mark">T</span>
-          <span>
+          <span class="brand-copy">
             <strong>TurboLint</strong>
-            <small>Rust-first lint engine</small>
+            <small>Rust linter for JS and TS</small>
           </span>
         </a>
         <nav class="nav">
-          <a href="#features">Features</a>
+          <a href="#about">About</a>
           <a href="#rules">Rules</a>
-          <a href="#install">Install</a>
-          <a class="nav-pill" href="https://gitlab.com/arjunkshah/turbolint" target="_blank" rel="noreferrer">GitLab</a>
+          <a href="#run">Run</a>
+          <a href="#support">Support</a>
+          <a href="./docs/">Docs</a>
+          <a href="https://gitlab.com/arjunkshah/turbolint" target="_blank" rel="noreferrer">GitLab</a>
         </nav>
       </header>
 
-      <main id="top" class="page">
+      <main id="top" class="content">
         <section class="hero">
+          <pre class="hero-ascii" aria-hidden="true">
+┌───────────────────────┐
+│ turbo scan            │
+│ read → parse → check  │
+│ emit → report         │
+└───────────────────────┘
+          </pre>
           <div class="hero-copy">
-            <p class="eyebrow">FAST STATIC ANALYSIS</p>
-            <h1>TurboLint</h1>
+            <p class="eyebrow">TurboLint</p>
+            <h1>Fast linting for JavaScript and TypeScript.</h1>
             <p class="lede">
-              A Rust linter for JavaScript and TypeScript trees that keeps the pipeline
-              tight: parallel traversal, memory-mapped reads, AST checks, and safe autofix.
+              A minimal Rust CLI that scans large repositories in a streaming pipeline,
+              keeps memory bounded, and reports only three rules.
             </p>
             <div class="actions">
-              <a class="button button-primary" href="#install">Install</a>
-              <a class="button button-secondary" href="https://gitlab.com/arjunkshah/turbolint" target="_blank" rel="noreferrer">View GitLab</a>
-            </div>
-            <div class="hero-meta">
-              <div>
-                <span class="meta-label">Budget</span>
-                <strong>1 GB RAM</strong>
-              </div>
-              <div>
-                <span class="meta-label">Language</span>
-                <strong>Rust</strong>
-              </div>
-              <div>
-                <span class="meta-label">Rules</span>
-                <strong>3 core checks</strong>
-              </div>
+              <a class="button button-primary" href="#support">Support $1</a>
+              <a class="button button-secondary" href="./docs/">Docs</a>
             </div>
           </div>
 
-          <div class="terminal-card">
-            <div class="terminal-top">
-              <span class="dot dot-red"></span>
-              <span class="dot dot-yellow"></span>
-              <span class="dot dot-green"></span>
-              <span class="terminal-path">turbolint ./src</span>
+          <div class="hero-meta" aria-label="TurboLint summary">
+            <div>
+              <span>Language</span>
+              <strong>Rust</strong>
             </div>
-            <pre class="terminal-body"><code>$ turbolint --json --fix ./src
-{
-  "clean": false,
-  "files_scanned": 1284,
-  "violations": 12,
-  "stats": {
-    "fixed_files": 4,
-    "elapsed_ms": 187
-  }
-}
-</code></pre>
-            <div class="terminal-footer">
-              <span>streaming</span>
-              <span>zero-copy</span>
-              <span>parallel</span>
+            <div>
+              <span>Parser</span>
+              <strong>Oxc AST</strong>
+            </div>
+            <div>
+              <span>Limit</span>
+              <strong>1 GB RAM</strong>
             </div>
           </div>
         </section>
 
-        <section id="features" class="section">
+        <section id="about" class="section">
           <div class="section-head">
-            <p class="eyebrow">WHY IT FEELS FAST</p>
-            <h2>Everything is built for throughput.</h2>
+            <p class="eyebrow">About</p>
+            <h2>Built to stay small and predictable.</h2>
           </div>
-          <div class="feature-grid">
-            <article class="card feature feature-wide">
-              <h3>Streaming directory walk</h3>
-              <p>
-                Paths flow through bounded channels. The tree never lands in memory all at once.
-              </p>
-            </article>
-            <article class="card feature">
-              <h3>Memory-mapped reads</h3>
-              <p>Source files are mapped read-only and parsed without extra buffer copies.</p>
-            </article>
-            <article class="card feature">
-              <h3>Safe autofix</h3>
-              <p>`--fix` rewrites only `var` to `let`, keeping the edit path predictable.</p>
-            </article>
-            <article class="card feature feature-highlight">
-              <h3>Bounded worker pools</h3>
-              <p>
-                Linting and traversal stay pinned to CPU cores, with backpressure under load.
-              </p>
-            </article>
+          <div class="list-panel">
+            <div class="list-row">
+              <strong>Streaming traversal</strong>
+              <p>Paths move through bounded queues instead of loading the tree into memory.</p>
+            </div>
+            <div class="list-row">
+              <strong>Memory-mapped reads</strong>
+              <p>Files are mapped read-only so the hot path stays compact.</p>
+            </div>
+            <div class="list-row">
+              <strong>Safe autofix</strong>
+              <p><code>--fix</code> only rewrites <code>var</code> to <code>let</code>.</p>
+            </div>
           </div>
         </section>
 
-        <section id="rules" class="section rules-section">
+        <section id="rules" class="section">
           <div class="section-head">
-            <p class="eyebrow">RULE SURFACE</p>
-            <h2>Three checks. Clean output. No noise.</h2>
+            <p class="eyebrow">Rules</p>
+            <h2>Three checks.</h2>
           </div>
-
-          <div class="tabs" data-tabs>
-            <div class="tab-list" role="tablist" aria-label="TurboLint rules">
-              <button class="tab active" role="tab" aria-selected="true" data-tab="no-var">no-var</button>
-              <button class="tab" role="tab" aria-selected="false" data-tab="no-eval">no-eval</button>
-              <button class="tab" role="tab" aria-selected="false" data-tab="no-console-log">no-console-log</button>
+          <div class="rule-list">
+            <div class="rule-row">
+              <strong>no-eval</strong>
+              <p>Flags direct calls to <code>eval()</code>.</p>
             </div>
-
-            <div class="tab-panel active" data-panel="no-var">
-              <div class="panel-copy">
-                <h3>Flags `var` declarations.</h3>
-                <p>Fast AST check, safe fix, predictable output. It only touches the keyword.</p>
-              </div>
-              <pre><code>var name = "TurboLint";</code></pre>
+            <div class="rule-row">
+              <strong>no-var</strong>
+              <p>Flags <code>var</code> declarations. This rule can be fixed automatically.</p>
             </div>
-
-            <div class="tab-panel" data-panel="no-eval">
-              <div class="panel-copy">
-                <h3>Catches `eval()` calls.</h3>
-                <p>Direct function calls are flagged where they appear, with precise file location.</p>
-              </div>
-              <pre><code>eval(userInput);</code></pre>
-            </div>
-
-            <div class="tab-panel" data-panel="no-console-log">
-              <div class="panel-copy">
-                <h3>Stops stray `console.log`.</h3>
-                <p>Use it when you want the codebase quiet, not chatty.</p>
-              </div>
-              <pre><code>console.log(data);</code></pre>
+            <div class="rule-row">
+              <strong>no-console-log</strong>
+              <p>Flags <code>console.log()</code> calls.</p>
             </div>
           </div>
         </section>
 
-        <section id="install" class="section install-section">
-          <div class="install-card">
-            <div class="section-head compact">
-              <h2>Drop it into a repo.</h2>
-              <p>One command. One binary. One clean report at the end.</p>
-            </div>
-            <div class="command-row">
-              <pre id="install-command"><code>cargo run --release -- ./src</code></pre>
+        <section id="run" class="section">
+          <div class="section-head">
+            <p class="eyebrow">Run</p>
+            <h2>One command.</h2>
+          </div>
+          <div class="run-panel">
+            <div class="command-line">
+              <pre id="install-command"><code>npm install -D turbolint-cli && npx turbolint ./src</code></pre>
               <button class="button button-secondary copy-button" type="button" data-copy-target="#install-command">Copy</button>
             </div>
-            <div class="install-grid">
-              <div class="mini-card">
-                <span>GitLab Pages</span>
-                <strong>Static marketing site included</strong>
+            <div class="run-meta">
+              <div>
+                <span>Output</span>
+                <strong>Text or JSON</strong>
               </div>
-              <div class="mini-card">
-                <span>CLI flags</span>
-                <strong>`--json`, `--fix`, config, ignores</strong>
+              <div>
+                <span>Scan</span>
+                <strong>.js .jsx .ts .tsx</strong>
               </div>
-              <div class="mini-card">
-                <span>Exit codes</span>
-                <strong>0 clean, 1 violations, 2 errors</strong>
+              <div>
+                <span>Ignore</span>
+                <strong>node_modules .git</strong>
               </div>
             </div>
-            <div class="docs-link-row">
-              <a class="button button-secondary" href="./docs/">Read the docs</a>
-              <a class="button button-secondary" href="https://gitlab.com/arjunkshah/turbolint" target="_blank" rel="noreferrer">Source</a>
-            </div>
+          </div>
+        </section>
+
+        <section id="support" class="section">
+          <div class="section-head">
+            <p class="eyebrow">Paid</p>
+            <h2>Support the linter.</h2>
+            <p>
+              TurboLint is free and open source. Paid support keeps releases moving
+              and helps fund benchmark work, native binary packaging, and more rules.
+            </p>
+          </div>
+          <div class="support-grid">
+            <article class="support-card">
+              <span class="price">$1</span>
+              <strong>Supporter</strong>
+              <p>Name listed in the project supporters file and priority voting on the next rule.</p>
+              <a
+                class="button button-primary"
+                href="mailto:arjunkshah21@gmail.com?subject=TurboLint%20%241%20supporter&body=I%20want%20to%20support%20TurboLint%20for%20%241.%20Send%20me%20the%20payment%20link."
+              >Buy supporter slot</a>
+            </article>
+            <article class="support-card">
+              <span class="price">$9</span>
+              <strong>Config review</strong>
+              <p>A short repo scan, clean starter config, and one focused performance note.</p>
+              <a
+                class="button button-secondary"
+                href="mailto:arjunkshah21@gmail.com?subject=TurboLint%20%249%20config%20review&body=I%20want%20a%20TurboLint%20config%20review.%20Send%20me%20the%20payment%20link."
+              >Request review</a>
+            </article>
           </div>
         </section>
       </main>
 
       <footer class="footer">
         <span>TurboLint on GitLab</span>
-        <span>Rust + Oxc + shadcn-inspired UI</span>
+        <span>Fast Rust linting, public docs, paid support</span>
       </footer>
     </div>
   </body>
