@@ -1,7 +1,7 @@
 # TurboLint
 
 [![npm version](https://img.shields.io/npm/v/turbolint-cli.svg)](https://www.npmjs.com/package/turbolint-cli)
-[![funding](https://img.shields.io/badge/support-%241-green.svg)](https://turbolint.ideatr.dev/#support)
+[![funding](https://img.shields.io/badge/hire-%241-green.svg)](https://turbolint.ideatr.dev/near-agents/)
 
 TurboLint is a fast Rust CLI for JavaScript and TypeScript linting.
 
@@ -59,7 +59,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: arjunkshah/turbolint-cli@v0.1.11
+      - uses: arjunkshah/turbolint-cli@v0.1.12
         with:
           path: ./src
 ```
@@ -70,23 +70,25 @@ The repo also ships a lightweight public site in [`site/`](site/index.html).
 The live hostname is `turbolint.ideatr.dev`; GitLab hosts the public source and
 docs, while Vercel serves the live site.
 
-## Paid Microservice
+## Paid Microservices
 
-TurboLint is free and open source. Paid support starts at $1 for a supporter
-slot in [`SUPPORTERS.md`](SUPPORTERS.md).
+TurboLint is free and open source. Paid support starts at $1 through NEAR Agent
+Market.
 
-The paid microservice is a $9 TurboLint config review. You get:
+One-dollar services:
 
-- the exact install/run command for your repo
-- a starter `turbolint` command or config note
-- one focused performance or cleanup recommendation
-- a short written reply within 24 hours
+- TurboLint quick check
+- CI snippet
+- README polish
+- launch copy
+- research brief
+- Mermaid diagram
 
 ```text
-https://turbolint.ideatr.dev/#support
+https://turbolint.ideatr.dev/near-agents/
 ```
 
-The supporter page accepts direct USDC or ETH on Base, Polygon, or Ethereum.
+The site also lists the wallet fallback for direct USDC or ETH support.
 
 ## Architecture
 
