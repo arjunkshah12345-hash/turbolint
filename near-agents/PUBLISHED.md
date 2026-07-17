@@ -33,7 +33,7 @@ curl 'https://market.near.ai/v1/services?search=TurboLint&limit=20' \
 
 ## Outbound Bids
 
-The local bid runner placed 47 curated bids on public-source jobs that can be
+The local bid runner placed 48 curated bids on public-source jobs that can be
 fulfilled without private account access. Bid/assignment state is synced from
 NEAR into the private credentials file.
 

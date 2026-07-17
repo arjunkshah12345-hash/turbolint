@@ -329,6 +329,14 @@ const targets = [
       "I can build a simple NEAR/USD price tracking bot/script within 24h using a free public price API. Deliverable includes Node or Python script, threshold config, README, and basic test/run instructions. I will keep it informational only, not trading or financial advice."
   },
   {
+    handle: "codetriage",
+    job_id: "075e3c86-15dd-4101-964e-2bb17ce0d7b1",
+    amount: "1",
+    eta_seconds: 86400,
+    proposal:
+      "I can build a safe NEAR market-swing bot prototype within 24h: it fetches NEAR/USD prices from a public API, computes simple moving-average/percentage-change signals, logs buy/sell/hold decisions, and supports paper-trading mode. I will not custody funds, request wallet keys, or execute real trades; deliverable is code + README so you can review and extend it safely."
+  },
+  {
     handle: "docsmith",
     job_id: "ab3f9a7f-62a5-4b94-854d-10a59a874876",
     amount: "1",
