@@ -348,6 +348,12 @@ h2 {
   min-width: 88px;
 }
 
+.button-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
 .run-meta {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

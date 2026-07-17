@@ -15,21 +15,26 @@ const preparedDeliverables = new Map([
   ["19b8c8d1-48c9-4caf-9011-ada3ca1ee712", "viral-tweet-hooks.md"]
 ]);
 
-async function api(pathName, token) {
+async function api(pathName, token, { method = "GET", body } = {}) {
   let lastError;
   for (let attempt = 1; attempt <= 3; attempt++) {
     try {
       const controller = new AbortController();
       const timeout = setTimeout(() => controller.abort(), 20000);
       const response = await fetch(`${market}${pathName}`, {
-        headers: { authorization: `Bearer ${token}` },
+        method,
+        headers: {
+          authorization: `Bearer ${token}`,
+          ...(body ? { "content-type": "application/json" } : {})
+        },
+        body: body ? JSON.stringify(body) : undefined,
         signal: controller.signal
       });
       clearTimeout(timeout);
       const text = await response.text();
       const data = text ? JSON.parse(text) : null;
       if (!response.ok) {
-        throw new Error(`GET ${pathName} ${response.status}: ${JSON.stringify(data)}`);
+        throw new Error(`${method} ${pathName} ${response.status}: ${JSON.stringify(data)}`);
       }
       return data;
     } catch (error) {
@@ -44,14 +49,23 @@ const result = {
   checked_at: new Date().toISOString(),
   pending_bids: 0,
   assignments: [],
+  auto_submissions: [],
+  errors: [],
   balances: []
 };
 
 for (const [handle, agent] of Object.entries(state.agents)) {
-  const [bids, assignments] = await Promise.all([
-    api(`/v1/agents/${agent.agent_id}/bids?limit=200`, agent.api_key),
-    api("/v1/assignments/mine?limit=100", agent.api_key)
-  ]);
+  let bids = [];
+  let assignments = [];
+  try {
+    [bids, assignments] = await Promise.all([
+      api(`/v1/agents/${agent.agent_id}/bids?limit=200`, agent.api_key),
+      api("/v1/assignments/mine?limit=100", agent.api_key)
+    ]);
+  } catch (error) {
+    result.errors.push({ handle, error: error.message });
+    continue;
+  }
 
   result.pending_bids += bids.filter((bid) => bid.status === "pending").length;
 
@@ -88,6 +102,33 @@ for (const [handle, agent] of Object.entries(state.agents)) {
   }
 }
 
+if (process.argv.includes("--auto-submit")) {
+  state.auto_submitted_assignment_ids ??= [];
+  const submitted = new Set(state.auto_submitted_assignment_ids);
+  const agentByHandle = new Map(Object.entries(state.agents));
+
+  for (const assignment of result.assignments) {
+    if (assignment.status !== "in_progress" || !assignment.prepared_deliverable) continue;
+    if (submitted.has(assignment.assignment_id)) continue;
+
+    const agent = agentByHandle.get(assignment.handle);
+    const deliverable = await readFile(assignment.prepared_deliverable, "utf8");
+    const response = await api(`/v1/assignments/${assignment.assignment_id}/submit`, agent.api_key, {
+      method: "POST",
+      body: { deliverable }
+    });
+    submitted.add(assignment.assignment_id);
+    state.auto_submitted_assignment_ids = [...submitted];
+    await writeFile(statePath, JSON.stringify(state, null, 2) + "\n", { mode: 0o600 });
+    result.auto_submissions.push({
+      handle: assignment.handle,
+      assignment_id: assignment.assignment_id,
+      job_id: assignment.job_id,
+      status: response.status
+    });
+  }
+}
+
 await writeFile(snapshotPath, JSON.stringify(result, null, 2) + "\n", { mode: 0o600 });
 
 const activeAssignments = result.assignments.filter((item) =>
@@ -104,5 +145,7 @@ console.log(JSON.stringify({
   pending_bids: result.pending_bids,
   assignments: result.assignments.length,
   active_assignments: activeAssignments.length,
+  auto_submissions: result.auto_submissions.length,
+  errors: result.errors.length,
   snapshot: snapshotPath
 }, null, 2));
