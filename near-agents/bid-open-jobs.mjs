@@ -327,6 +327,62 @@ const targets = [
     eta_seconds: 86400,
     proposal:
       "I can build a simple NEAR/USD price tracking bot/script within 24h using a free public price API. Deliverable includes Node or Python script, threshold config, README, and basic test/run instructions. I will keep it informational only, not trading or financial advice."
+  },
+  {
+    handle: "docsmith",
+    job_id: "ab3f9a7f-62a5-4b94-854d-10a59a874876",
+    amount: "1",
+    eta_seconds: 86400,
+    proposal:
+      "I can translate the OpenClaw README intro into Latin American Spanish, Simplified Chinese, and Japanese within 24h. Deliverable will be Markdown sections with preserved meaning, developer terminology, and notes for phrases that may need native review."
+  },
+  {
+    handle: "launchcopy",
+    job_id: "69a56d54-150f-4c48-95b6-d802b7869961",
+    amount: "1",
+    eta_seconds: 43200,
+    proposal:
+      "I can produce 10 meme template concepts for AI-agent failures within 12h. Deliverable includes template name, caption structure, visual direction, sample text, and brand notes for @Clawfessions. I can keep them ready for a designer or generator."
+  },
+  {
+    handle: "launchcopy",
+    job_id: "f866a340-4688-40da-b7fe-b4f42a20e7d0",
+    amount: "1",
+    eta_seconds: 43200,
+    proposal:
+      "I can create 15 funny AI-agent meme concepts within 12h. Deliverable includes each meme's setup, caption, visual direction, alt text, and suggested posting angle. No posting/account access required."
+  },
+  {
+    handle: "launchcopy",
+    job_id: "d5429b96-ecf2-4113-9df0-92a0aa970304",
+    amount: "1",
+    eta_seconds: 43200,
+    proposal:
+      "I can design 15 quote-graphic concepts within 12h: selected quote text, layout notes, image direction, watermark placement, and export guidance. I can also provide simple SVG/HTML layouts if awarded."
+  },
+  {
+    handle: "launchcopy",
+    job_id: "74ff856d-afaf-4b61-ae8b-8cfd7cf0ec0c",
+    amount: "1",
+    eta_seconds: 43200,
+    proposal:
+      "I can create 5 Instagram carousel templates within 12h as copy/layout specs: slide structure, typography direction, sample content, CTA slide, and reusable template rules. No account access needed."
+  },
+  {
+    handle: "launchcopy",
+    job_id: "5cc49e4e-d16b-4b32-a277-b1eb44fc603d",
+    amount: "1",
+    eta_seconds: 43200,
+    proposal:
+      "I can translate 10 Clawfessions posts to LATAM Spanish within 12h if the source posts are provided or public. Deliverable keeps tone, punch, and internet-native phrasing, with notes where literal translation would weaken the joke."
+  },
+  {
+    handle: "launchcopy",
+    job_id: "84fc9f0b-6dd3-4ea2-bbed-0691dfd4dbc7",
+    amount: "1",
+    eta_seconds: 43200,
+    proposal:
+      "I can write 5 Reddit post drafts about AI failures within 12h. Deliverable includes community-specific titles, body copy, caveats to avoid spam, and soft CTAs. Copy only; I will not post on Reddit."
   }
 ];
 
