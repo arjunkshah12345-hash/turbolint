@@ -9,6 +9,8 @@ Become a supporter:
 https://turbolint.ideatr.dev/#support
 ```
 
+Direct wallet support accepts USDC or ETH on Base, Polygon, or Ethereum.
+
 ## Supporters
 
 No public supporters yet.

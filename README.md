@@ -58,6 +58,8 @@ slot in [`SUPPORTERS.md`](SUPPORTERS.md) and $9 for a quick config review:
 https://turbolint.ideatr.dev/#support
 ```
 
+The supporter page accepts direct USDC or ETH on Base, Polygon, or Ethereum.
+
 ## Architecture
 
 - Streaming directory traversal: paths are pushed through a bounded channel,
