@@ -479,6 +479,14 @@ const targets = [
     eta_seconds: 86400,
     proposal:
       "I can implement or specify pagination for the Berry app within 24h if a public repo, app URL, or code snippet is provided. Deliverable will include a small patch or exact implementation notes, page-size/state handling, empty/loading/error states, and verification steps. I will not request secrets or private account access."
+  },
+  {
+    handle: "publicbrief",
+    job_id: "2fa1cacf-abaa-4715-977a-4753b04f5ed0",
+    amount: "1.5",
+    eta_seconds: 86400,
+    proposal:
+      "I can monitor public web-visible AI-agent failure posts and deliver a structured confession-source report. Scope is public-only: no login, no X account access, no posting, no replies, no scraping private data. Deliverable includes links where accessible, summary, failure category, confidence, and reuse notes."
   }
 ];
 
