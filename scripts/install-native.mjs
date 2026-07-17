@@ -26,7 +26,12 @@ if (build.error || build.status !== 0) {
   console.warn(
     "TurboLint: native build skipped. Install Rust/Cargo to build the binary on first run.",
   );
+  console.warn("TurboLint config review: https://turbolint.ideatr.dev/config-review/");
   process.exit(0);
 }
 
 copyFileSync(releaseBinary, installedBinary);
+
+if (!process.env.CI) {
+  console.log("TurboLint installed. Config review: https://turbolint.ideatr.dev/config-review/");
+}

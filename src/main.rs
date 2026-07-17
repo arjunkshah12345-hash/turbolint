@@ -424,7 +424,7 @@ fn parse_cli() -> Result<Option<Cli>, String> {
 
 fn print_usage(program: &OsStr) {
     eprintln!(
-        "usage: {} [--config PATH] [--ignore-file PATH] [--json] [--fix] <target-directory>",
+        "usage: {} [--config PATH] [--ignore-file PATH] [--json] [--fix] <target-directory>\n\npaid config review: https://turbolint.ideatr.dev/config-review/",
         Path::new(program).display()
     );
 }
