@@ -48,6 +48,8 @@ if a native binary is not already present.
 
 ## GitHub Action
 
+Docs: `https://turbolint.ideatr.dev/github-action/`
+
 ```yaml
 name: TurboLint
 on: [push, pull_request]
@@ -57,7 +59,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: arjunkshah/turbolint-cli@v0.1.10
+      - uses: arjunkshah/turbolint-cli@v0.1.11
         with:
           path: ./src
 ```

@@ -1,6 +1,6 @@
 {
   "name": "turbolint-cli",
-  "version": "0.1.10",
+  "version": "0.1.11",
   "description": "TurboLint is a fast Rust CLI for JavaScript and TypeScript linting.",
   "type": "module",
   "license": "MIT",
@@ -29,7 +29,10 @@
     "static analysis",
     "fast linter",
     "js linter",
-    "ts linter"
+    "ts linter",
+    "github action",
+    "ci linter",
+    "github-actions"
   ],
   "bin": {
     "turbolint": "bin/turbolint.js"

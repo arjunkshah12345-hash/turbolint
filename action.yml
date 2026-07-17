@@ -1,5 +1,5 @@
 name: TurboLint
-description: Fast Rust linting for JavaScript and TypeScript repositories.
+description: Fast Rust linting for JavaScript and TypeScript repositories. Config review available at turbolint.ideatr.dev.
 author: Arjun Shah
 branding:
   icon: zap

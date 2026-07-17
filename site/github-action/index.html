@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TurboLint GitHub Action</title>
+    <meta
+      name="description"
+      content="Run TurboLint in GitHub Actions for fast JavaScript and TypeScript lint checks powered by Rust and Oxc."
+    />
+    <link rel="stylesheet" href="../styles.css" />
+    <script type="module" src="../app.js"></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="../" aria-label="TurboLint home">
+          <span class="brand-mark">T</span>
+          <span class="brand-copy">
+            <strong>TurboLint</strong>
+            <small>GitHub Action</small>
+          </span>
+        </a>
+        <nav class="nav">
+          <a href="../">Home</a>
+          <a href="../config-review/">Config Review</a>
+          <a href="https://github.com/arjunkshah/turbolint-cli" target="_blank" rel="noreferrer">GitHub</a>
+        </nav>
+      </header>
+
+      <main class="content">
+        <section class="hero hero-docs">
+          <div class="hero-copy">
+            <p class="eyebrow">CI</p>
+            <h1>Run TurboLint in GitHub Actions.</h1>
+            <p class="lede">
+              Add a fast Rust lint check for JavaScript and TypeScript repos.
+              The action installs TurboLint and scans the directory you choose.
+            </p>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="run-panel">
+            <div class="command-line">
+              <pre id="action-yaml"><code>name: TurboLint
+on: [push, pull_request]
+
+jobs:
+  turbolint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: arjunkshah/turbolint-cli@v0.1.11
+        with:
+          path: ./src</code></pre>
+              <button class="button button-secondary copy-button" type="button" data-copy-target="#action-yaml">Copy</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="section-head">
+            <p class="eyebrow">Need setup?</p>
+            <h2>$9 config review.</h2>
+            <p>Send a repo link and get the exact TurboLint install, CI, and scan command.</p>
+            <div class="actions">
+              <a class="button button-primary" href="../config-review/">Buy review</a>
+              <a class="button button-secondary" href="https://github.com/arjunkshah/turbolint-cli" target="_blank" rel="noreferrer">Open repo</a>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <span>TurboLint GitHub Action</span>
+        <span>Fast Rust linting for CI</span>
+      </footer>
+    </div>
+  </body>
+</html>
