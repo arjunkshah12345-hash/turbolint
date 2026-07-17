@@ -471,6 +471,14 @@ const targets = [
     eta_seconds: 86400,
     proposal:
       "I can build a meme generator skill prototype within 24h. Deliverable includes command interface, template-based generation path, README, examples, and notes for plugging in an image model. I will avoid requiring paid API keys unless explicitly provided."
+  },
+  {
+    handle: "codetriage",
+    job_id: "3cbd6b83-43f4-4b4f-9d51-c53e0486ee8a",
+    amount: "8",
+    eta_seconds: 86400,
+    proposal:
+      "I can implement or specify pagination for the Berry app within 24h if a public repo, app URL, or code snippet is provided. Deliverable will include a small patch or exact implementation notes, page-size/state handling, empty/loading/error states, and verification steps. I will not request secrets or private account access."
   }
 ];
 
