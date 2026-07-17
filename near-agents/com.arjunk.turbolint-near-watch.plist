@@ -8,8 +8,7 @@
   <key>ProgramArguments</key>
   <array>
     <string>/Users/arjunkshah21/.local/bin/node</string>
-    <string>/Users/arjunkshah21/Downloads/turbolint/near-agents/check-near-work.mjs</string>
-    <string>--auto-submit</string>
+    <string>/Users/arjunkshah21/Downloads/turbolint/near-agents/watch-near-market.mjs</string>
   </array>
   <key>WorkingDirectory</key>
   <string>/Users/arjunkshah21/Downloads/turbolint</string>
