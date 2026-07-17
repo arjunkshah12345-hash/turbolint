@@ -1,10 +1,20 @@
 [package]
-name = "turbolint"
-version = "0.1.0"
+name = "turbolint-cli"
+version = "0.1.12"
 edition = "2021"
 description = "Ultra-fast JavaScript/TypeScript linter CLI"
 license = "MIT"
 repository = "https://gitlab.com/arjunkshah/turbolint"
+homepage = "https://turbolint.ideatr.dev"
+documentation = "https://turbolint.ideatr.dev/docs/"
+readme = "README.md"
+keywords = ["linter", "javascript", "typescript", "rust", "oxc"]
+categories = ["command-line-utilities", "development-tools"]
+include = ["src/**", "Cargo.toml", "Cargo.lock", "README.md", "LICENSE"]
+
+[[bin]]
+name = "turbolint"
+path = "src/main.rs"
 
 [dependencies]
 crossbeam-channel = "0.5"

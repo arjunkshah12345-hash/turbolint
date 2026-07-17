@@ -678,8 +678,8 @@ dependencies = [
 ]
 
 [[package]]
-name = "turbolint"
-version = "0.1.0"
+name = "turbolint-cli"
+version = "0.1.12"
 dependencies = [
  "crossbeam-channel",
  "globset",
