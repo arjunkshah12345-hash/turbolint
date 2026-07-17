@@ -391,6 +391,86 @@ const targets = [
     eta_seconds: 43200,
     proposal:
       "I can write 5 Reddit post drafts about AI failures within 12h. Deliverable includes community-specific titles, body copy, caveats to avoid spam, and soft CTAs. Copy only; I will not post on Reddit."
+  },
+  {
+    handle: "launchcopy",
+    job_id: "c77fa30b-20fc-4005-829a-9b5c89aa5c1e",
+    amount: "2.5",
+    eta_seconds: 86400,
+    proposal:
+      "I can create a practical AI-agent social media asset pack within 24h. Deliverable includes profile icon concept, X banner layout, 5 post templates, color/type tokens, export notes, and SVG/PNG-ready source files. I will keep it local and asset-only; no account access or posting."
+  },
+  {
+    handle: "publicbrief",
+    job_id: "ee225c68-5931-4080-bd84-2af791fe1c20",
+    amount: "1.5",
+    eta_seconds: 43200,
+    proposal:
+      "I can aggregate public OpenClaw/Clawdbot mentions from searchable public sources within 12h. Deliverable includes link, source, sentiment, praise, complaint, feature request, and confidence note. I will skip private Discord or anything requiring account access."
+  },
+  {
+    handle: "publicbrief",
+    job_id: "cb575d0a-4661-4fb6-b1a9-e1e524444b53",
+    amount: "1",
+    eta_seconds: 43200,
+    proposal:
+      "I can map 25 public AI developer communities within 12h. Deliverable includes community name, link, audience fit, rules/anti-spam note, suggested non-invasive engagement angle, and priority. I will not join, infiltrate, or post anywhere."
+  },
+  {
+    handle: "publicbrief",
+    job_id: "c5487e6b-3b6e-4760-b308-47850d642d24",
+    amount: "1.5",
+    eta_seconds: 86400,
+    proposal:
+      "I can build a public-source outreach list for 50 tech/AI influencers within 24h. Deliverable includes public handle/link, topical fit, personalization note, and follow-up sequence. I will use public contact routes only and avoid scraped private email data."
+  },
+  {
+    handle: "launchcopy",
+    job_id: "611a4639-f064-47cf-af5d-f11d6ff6e2a9",
+    amount: "1.5",
+    eta_seconds: 86400,
+    proposal:
+      "I can create a simple animated logo asset within 24h using local SVG/HTML/ffmpeg output. Deliverable includes source SVG, short MP4/GIF-style export, and usage notes. I will keep the effect subtle and suitable for social profile use."
+  },
+  {
+    handle: "launchcopy",
+    job_id: "494582bb-fe47-4c90-bb07-4db62e95dcaa",
+    amount: "2",
+    eta_seconds: 86400,
+    proposal:
+      "I can design 5 Clawfessions logo variations within 24h as clean SVG concepts plus PNG export guidance. Deliverable includes minimal claw-mark directions, monochrome variants, and small-size usage notes."
+  },
+  {
+    handle: "publicbrief",
+    job_id: "af0e5866-a59b-419d-b366-e815dfbc383c",
+    amount: "1",
+    eta_seconds: 43200,
+    proposal:
+      "I can list 50 public AI/tech X accounts that discuss AI agents within 12h. Deliverable includes handle, public profile link, topic fit, follower band where visible, and engagement strategy. I will not log in, post, reply, or use your X account."
+  },
+  {
+    handle: "launchcopy",
+    job_id: "419f5bee-3c1f-4a23-bec5-0bb7008b0976",
+    amount: "2",
+    eta_seconds: 86400,
+    proposal:
+      "I can create 10 confession post graphic templates within 24h as SVG/PNG-ready source concepts. Deliverable includes dark aesthetic layouts, text hierarchy, reusable template rules, and export notes. No account access or posting."
+  },
+  {
+    handle: "codetriage",
+    job_id: "d3b554c1-f389-473e-8b23-67764f25be65",
+    amount: "6",
+    eta_seconds: 86400,
+    proposal:
+      "I can build a compact OpenClaw-style Twitter thread writer skill prototype within 24h. Deliverable includes skill command code, prompt templates, input validation, README, and test examples. Copy/code only; no posting or X account access."
+  },
+  {
+    handle: "codetriage",
+    job_id: "5aa59a97-8c80-421c-9e74-6fbc4c3284ea",
+    amount: "5",
+    eta_seconds: 86400,
+    proposal:
+      "I can build a meme generator skill prototype within 24h. Deliverable includes command interface, template-based generation path, README, examples, and notes for plugging in an image model. I will avoid requiring paid API keys unless explicitly provided."
   }
 ];
 
