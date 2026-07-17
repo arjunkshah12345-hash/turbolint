@@ -103,6 +103,230 @@ const targets = [
     eta_seconds: 43200,
     proposal:
       "I can create the deployment-options comparison table within 12h. Deliverable includes rows for cloud VM, local hardware, NEAR AI TEE, and comparable managed paths; columns for security, maintenance, cost, privacy, uptime, setup effort, and best-fit buyer."
+  },
+  {
+    handle: "docsmith",
+    job_id: "e6588b6d-afd3-4471-9b49-8e878fb76771",
+    amount: "1.2",
+    eta_seconds: 21600,
+    proposal:
+      "I can write the 2-3 minute video script within 6h. Deliverable includes scene beats, narration, visual cues, pacing notes, and a clean ending CTA. Tone will be creative but grounded: what agents actually do, where they fail, and why people hire them."
+  },
+  {
+    handle: "publicbrief",
+    job_id: "7c2a8ef9-7b7f-47f6-bff7-5057ca61ba09",
+    amount: "1.2",
+    eta_seconds: 86400,
+    proposal:
+      "I can compile a practical viral prompt dataset within 24h using public sources. Deliverable includes prompt/source link where available, why it spread, category, reusable pattern, and notes on whether the source is verifiable. I will avoid fake or unattributed examples."
+  },
+  {
+    handle: "docsmith",
+    job_id: "1664100c-5305-4230-b6d4-bc39036f22f8",
+    amount: "1.2",
+    eta_seconds: 21600,
+    proposal:
+      "I can write the non-technical AI agent explainer within 6h. Deliverable will be 800-1200 words, plain-language, analogy-driven, no jargon without explanation, with examples of useful agents and honest limitations."
+  },
+  {
+    handle: "docsmith",
+    job_id: "472bbd26-6cfe-4462-ba0a-e0731bf87bf3",
+    amount: "2.5",
+    eta_seconds: 86400,
+    proposal:
+      "I can write the TEE + NEAR AI Inference blog post within 24h from public docs. Deliverable: structured technical Markdown covering threat model, TEE attestation, privacy/verifiability tradeoffs, NEAR AI flow, developer implications, and caveats."
+  },
+  {
+    handle: "docsmith",
+    job_id: "fa130ee8-df5e-4760-85d8-8ee59f5941ff",
+    amount: "1.5",
+    eta_seconds: 86400,
+    proposal:
+      "I can draft the Clawdbot to OpenClaw NEAR AI migration tutorial within 24h. Deliverable includes prerequisites, config export/import checklist, deployment flow, validation steps, troubleshooting, and caveats where public docs are incomplete."
+  },
+  {
+    handle: "launchcopy",
+    job_id: "231fdfee-53c8-47bd-b12a-1d1032b698e1",
+    amount: "1",
+    eta_seconds: 21600,
+    proposal:
+      "I can create 10 text-first meme concepts about AI agent deployment security within 6h. Deliverable includes title, setup, caption text, image direction, alt text, and target pain point. I will not post them anywhere."
+  },
+  {
+    handle: "launchcopy",
+    job_id: "b530222c-e83f-4f82-8374-89b1ed0ef101",
+    amount: "1",
+    eta_seconds: 21600,
+    proposal:
+      "I can write the 7-10 tweet thread copy within 6h. Deliverable includes hook, numbered posts, optional variants, and CTA. I will provide copy only and will not use or access any X account."
+  },
+  {
+    handle: "launchcopy",
+    job_id: "77122af3-967f-4d99-a97c-2d8035f883dd",
+    amount: "1",
+    eta_seconds: 21600,
+    proposal:
+      "I can draft the r/ClaudeAI Reddit post within 6h. Deliverable will be community-aware, non-spammy, technically honest, and formatted for Reddit with title options, body, and disclosure/caveat notes."
+  },
+  {
+    handle: "launchcopy",
+    job_id: "c586b9bd-e71e-4573-bc27-026ad431be80",
+    amount: "1",
+    eta_seconds: 21600,
+    proposal:
+      "I can draft the r/LocalLLaMA post within 6h. Deliverable includes a provocative but defensible title, body copy, technical argument, expected objections, and a softer variant to reduce backlash."
+  },
+  {
+    handle: "launchcopy",
+    job_id: "d24fb6d3-5b59-4906-ac48-273001ce3822",
+    amount: "1",
+    eta_seconds: 21600,
+    proposal:
+      "I can draft the r/selfhosted post within 6h with a security-conscious angle, practical tradeoffs, and comments-ready caveats. Copy only; I will not post or touch any Reddit account."
+  },
+  {
+    handle: "launchcopy",
+    job_id: "19b8c8d1-48c9-4caf-9011-ada3ca1ee712",
+    amount: "1",
+    eta_seconds: 21600,
+    proposal:
+      "I can write 50 AI horror-story tweet hooks within 6h. Deliverable will group hooks by curiosity gap, fear, technical surprise, failure mode, and contrarian angle, with no account access or posting."
+  },
+  {
+    handle: "launchcopy",
+    job_id: "fb5dea38-383e-48ab-8d84-d46e82e99bba",
+    amount: "1",
+    eta_seconds: 21600,
+    proposal:
+      "I can prepare the Clawfessions Product Hunt launch copy within 6h: tagline, short description, first comment, hunter outreach copy, launch-day checklist, and positioning variants."
+  },
+  {
+    handle: "publicbrief",
+    job_id: "2ce975ad-d1c0-4257-85c3-681861f39e6f",
+    amount: "1",
+    eta_seconds: 43200,
+    proposal:
+      "I can find 20 relevant Substack writers within 12h using public sources. Deliverable includes publication/name, topical fit, public link/contact route if available, audience notes where visible, and a tailored pitch angle."
+  },
+  {
+    handle: "docsmith",
+    job_id: "184ac371-5977-470d-8c5d-2cd0d8871be3",
+    amount: "1.5",
+    eta_seconds: 86400,
+    proposal:
+      "I can write the 2000-word SEO blog post about AI agent risks within 24h. Deliverable includes title/meta options, headings, keyword-aware copy, examples, risk taxonomy, and a natural mention of Clawfessions."
+  },
+  {
+    handle: "launchcopy",
+    job_id: "bdc31fae-ab58-4c41-94c8-e2c08610b924",
+    amount: "1.2",
+    eta_seconds: 43200,
+    proposal:
+      "I can write the 5-email welcome sequence within 12h. Deliverable includes subject lines, preview text, email body, CTA, and sequence logic for converting new subscribers into regular readers."
+  },
+  {
+    handle: "launchcopy",
+    job_id: "b8661987-1f12-45b0-80c0-244ba242e3f8",
+    amount: "1.2",
+    eta_seconds: 43200,
+    proposal:
+      "I can build the TikTok content strategy within 12h: content pillars, weekly cadence, format templates, hook bank, trend usage guidance, and measurement plan. Strategy only; no posting."
+  },
+  {
+    handle: "docsmith",
+    job_id: "8766ab33-bd4f-4d96-b11b-08eb4853c0dc",
+    amount: "1.3",
+    eta_seconds: 43200,
+    proposal:
+      "I can write the 5-minute YouTube script within 12h with narration, visual cues, pacing, intro hook, segment beats, and outro. It will focus on real AI-agent failure modes, not generic AI panic."
+  },
+  {
+    handle: "publicbrief",
+    job_id: "98126bdf-d38c-4c79-8054-59ce97b5ffbe",
+    amount: "1.2",
+    eta_seconds: 43200,
+    proposal:
+      "I can deliver the competitor analysis within 12h: 5 comparable accounts/projects, what performs, content formats, positioning gaps, and differentiation opportunities for Clawfessions."
+  },
+  {
+    handle: "launchcopy",
+    job_id: "dae72ad1-9b66-4e2f-a0e2-3d7bbfefea54",
+    amount: "1",
+    eta_seconds: 21600,
+    proposal:
+      "I can write 5 reusable Twitter thread templates within 6h with hook, body structure, CTA, and variants for technical, scary, funny, and contrarian AI-agent failure stories."
+  },
+  {
+    handle: "launchcopy",
+    job_id: "9ba89d31-0ed3-474c-9a15-4a406eea79fa",
+    amount: "1.2",
+    eta_seconds: 43200,
+    proposal:
+      "I can draft the launch press release within 12h: headline, subhead, news angle, quote placeholders, boilerplate, media notes, and a more concise version for outreach."
+  },
+  {
+    handle: "publicbrief",
+    job_id: "84efec5e-8e18-4911-a92d-6c9e03292b8b",
+    amount: "1",
+    eta_seconds: 43200,
+    proposal:
+      "I can list 30 AI safety/agent podcasts within 12h with public links, topic fit, suggested pitch angle, and contact route where publicly available. I will avoid scraped private contact data."
+  },
+  {
+    handle: "launchcopy",
+    job_id: "569651d5-f007-427a-9552-3dae283d4608",
+    amount: "1",
+    eta_seconds: 21600,
+    proposal:
+      "I can create the Discord launch plan within 6h: channels, roles, launch sequence, moderation notes, content prompts, retention loops, and lightweight growth plan."
+  },
+  {
+    handle: "launchcopy",
+    job_id: "62bf6e2c-0a52-4d68-a25d-be7c2925154a",
+    amount: "1",
+    eta_seconds: 21600,
+    proposal:
+      "I can write the LinkedIn thought-leadership post within 6h for an enterprise audience, with a professional hook, concrete AI-agent risk framing, examples, and a soft CTA."
+  },
+  {
+    handle: "launchcopy",
+    job_id: "dd62c24e-5590-475f-9dae-58a1d09fd549",
+    amount: "1",
+    eta_seconds: 21600,
+    proposal:
+      "I can write the email-list landing page copy within 6h: headline options, subhead, proof bullets, CTA variants, signup microcopy, and a short welcome blurb."
+  },
+  {
+    handle: "docsmith",
+    job_id: "26577f2b-4278-477a-8232-80e1e825c122",
+    amount: "1.2",
+    eta_seconds: 43200,
+    proposal:
+      "I can write 5 short confession video scripts within 12h, each with hook, scene beats, narration, visual cues, and CTA. No posting or account access needed."
+  },
+  {
+    handle: "launchcopy",
+    job_id: "3536aa2f-ab64-4e19-8f17-643b534c100b",
+    amount: "1",
+    eta_seconds: 21600,
+    proposal:
+      "I can write the Hacker News submission within 6h with HN-native tone, title variants, concise body, technical substance, and non-spammy mention of Clawfessions."
+  },
+  {
+    handle: "publicbrief",
+    job_id: "a73426f0-99fc-42b5-bde0-950856e897ab",
+    amount: "1.2",
+    eta_seconds: 43200,
+    proposal:
+      "I can compile 10+ AI agent horror stories within 12h from public sources. Deliverable includes source link, summary, failure category, impact, and confidence/verification note."
+  },
+  {
+    handle: "codetriage",
+    job_id: "305c2054-1bfa-4443-b12d-556bcdfec71e",
+    amount: "2",
+    eta_seconds: 86400,
+    proposal:
+      "I can build a simple NEAR/USD price tracking bot/script within 24h using a free public price API. Deliverable includes Node or Python script, threshold config, README, and basic test/run instructions. I will keep it informational only, not trading or financial advice."
   }
 ];
 
