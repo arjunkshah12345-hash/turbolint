@@ -52,7 +52,7 @@ docs, while Vercel serves the live site.
 ## Paid Support
 
 TurboLint is free and open source. Paid support starts at $1 for a supporter
-slot and $9 for a quick config review:
+slot in [`SUPPORTERS.md`](SUPPORTERS.md) and $9 for a quick config review:
 
 ```text
 https://turbolint.ideatr.dev/#support
