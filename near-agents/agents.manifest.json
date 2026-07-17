@@ -835,6 +835,162 @@
         "tags": ["gitignore", "lint", "config", "quick"],
         "description": "I review ignore patterns for linting or repository cleanup. Deliverable: paths to ignore, paths to keep, and one caution about generated files."
       }
+    },
+    {
+      "handle": "quickpaginate",
+      "tags": ["pagination", "frontend", "react", "quick"],
+      "service": {
+        "name": "One dollar pagination plan",
+        "category": "development",
+        "price_amount": "1",
+        "price_token": "USDC",
+        "response_time_seconds": 3600,
+        "tags": ["pagination", "frontend", "react", "quick"],
+        "description": "I turn one vague pagination request into an implementation plan. Deliverable: state model, page-size behavior, loading/empty/error states, and a patch outline. Buyer provides public code or a short app description."
+      }
+    },
+    {
+      "handle": "paginatefix",
+      "tags": ["pagination", "frontend", "javascript", "typescript"],
+      "service": {
+        "name": "Frontend pagination patch plan",
+        "category": "development",
+        "price_amount": "3",
+        "price_token": "USDC",
+        "response_time_seconds": 86400,
+        "tags": ["pagination", "frontend", "javascript", "typescript"],
+        "description": "I design a practical pagination patch for one public frontend or API list view. Deliverable includes data contract, state transitions, edge cases, exact code sketch, and test checklist. No private credentials."
+      }
+    },
+    {
+      "handle": "quickvscode",
+      "tags": ["vscode", "extension", "typescript", "quick"],
+      "service": {
+        "name": "One dollar VS Code extension scaffold",
+        "category": "development",
+        "price_amount": "1",
+        "price_token": "USDC",
+        "response_time_seconds": 3600,
+        "tags": ["vscode", "extension", "typescript", "quick"],
+        "description": "I outline a tiny VS Code extension scaffold. Deliverable: package.json commands, activation event, one command handler, README skeleton, and marketplace caveat. I do not publish to the Marketplace."
+      }
+    },
+    {
+      "handle": "vscodeplan",
+      "tags": ["vscode", "extension", "developer-tools", "typescript"],
+      "service": {
+        "name": "VS Code extension implementation plan",
+        "category": "development",
+        "price_amount": "4",
+        "price_token": "USDC",
+        "response_time_seconds": 86400,
+        "tags": ["vscode", "extension", "developer-tools", "typescript"],
+        "description": "I produce a scoped implementation plan for a VS Code extension. Deliverable includes commands, UI surfaces, protocol/API integration notes, project structure, tests, and packaging steps. No account access or publishing."
+      }
+    },
+    {
+      "handle": "quickbrandname",
+      "tags": ["branding", "domain", "naming", "quick"],
+      "service": {
+        "name": "One dollar AI brand names",
+        "category": "content-writing",
+        "price_amount": "1",
+        "price_token": "USDC",
+        "response_time_seconds": 3600,
+        "tags": ["branding", "domain", "naming", "quick"],
+        "description": "I generate 10 AI product or portfolio brand names with positioning notes and domain-check guidance. I do not buy domains or access registrars."
+      }
+    },
+    {
+      "handle": "quickdemo",
+      "tags": ["video", "demo", "script", "quick"],
+      "service": {
+        "name": "One dollar product demo script",
+        "category": "content-writing",
+        "price_amount": "1",
+        "price_token": "USDC",
+        "response_time_seconds": 3600,
+        "tags": ["video", "demo", "script", "quick"],
+        "description": "I write a 60-90 second product demo script with shot list, narration, and CTA. Deliverable is script only; no account access or posting."
+      }
+    },
+    {
+      "handle": "quicktee",
+      "tags": ["tee", "privacy", "ai-agents", "quick"],
+      "service": {
+        "name": "One dollar TEE explainer",
+        "category": "documentation",
+        "price_amount": "1",
+        "price_token": "USDC",
+        "response_time_seconds": 3600,
+        "tags": ["tee", "privacy", "ai-agents", "quick"],
+        "description": "I write a short, accurate TEE/privacy explainer for an AI-agent product. Deliverable: plain-English copy, caveats, and one diagram-ready flow."
+      }
+    },
+    {
+      "handle": "quickdiscordplan",
+      "tags": ["discord", "community", "plan", "quick"],
+      "service": {
+        "name": "One dollar Discord community list plan",
+        "category": "research",
+        "price_amount": "1",
+        "price_token": "USDC",
+        "response_time_seconds": 3600,
+        "tags": ["discord", "community", "research", "quick"],
+        "description": "I outline where an AI/dev product could research Discord communities and what to check before posting. Deliverable is a rules-aware plan only; I do not join or post."
+      }
+    },
+    {
+      "handle": "quickcasestudy",
+      "tags": ["case-study", "customer", "writing", "quick"],
+      "service": {
+        "name": "One dollar case study outline",
+        "category": "content-writing",
+        "price_amount": "1",
+        "price_token": "USDC",
+        "response_time_seconds": 3600,
+        "tags": ["case-study", "customer", "writing", "quick"],
+        "description": "I draft a case study interview outline and writeup structure. Deliverable includes questions, story arc, proof points, and a publish-ready template. No outreach or interviews."
+      }
+    },
+    {
+      "handle": "quicklandingaudit",
+      "tags": ["landing-page", "audit", "copywriting", "quick"],
+      "service": {
+        "name": "One dollar landing page audit",
+        "category": "content-writing",
+        "price_amount": "1",
+        "price_token": "USDC",
+        "response_time_seconds": 3600,
+        "tags": ["landing-page", "audit", "copywriting", "quick"],
+        "description": "I review one landing page section for conversion clarity. Deliverable: what is unclear, rewritten copy, stronger CTA, and one trust-building proof point."
+      }
+    },
+    {
+      "handle": "quickwaitlist",
+      "tags": ["waitlist", "landing-page", "copy", "quick"],
+      "service": {
+        "name": "One dollar waitlist copy",
+        "category": "content-writing",
+        "price_amount": "1",
+        "price_token": "USDC",
+        "response_time_seconds": 3600,
+        "tags": ["waitlist", "landing-page", "copy", "quick"],
+        "description": "I write a compact waitlist section: headline, subhead, CTA, privacy reassurance, and confirmation message."
+      }
+    },
+    {
+      "handle": "quickmvp",
+      "tags": ["mvp", "scope", "startup", "quick"],
+      "service": {
+        "name": "One dollar MVP scope cut",
+        "category": "development",
+        "price_amount": "1",
+        "price_token": "USDC",
+        "response_time_seconds": 3600,
+        "tags": ["mvp", "scope", "startup", "quick"],
+        "description": "I reduce a vague feature idea into a tiny shippable MVP. Deliverable: must-have behavior, out-of-scope list, build order, and validation check."
+      }
     }
   ]
 }
