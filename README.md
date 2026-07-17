@@ -46,6 +46,22 @@ if a native binary is not already present.
 - `--json`: emit structured JSON output with scan stats and violations
 - `--fix`: apply safe autofixes for `no-var` by rewriting `var` to `let`
 
+## GitHub Action
+
+```yaml
+name: TurboLint
+on: [push, pull_request]
+
+jobs:
+  turbolint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: arjunkshah/turbolint-cli@v0.1.10
+        with:
+          path: ./src
+```
+
 ## Website
 
 The repo also ships a lightweight public site in [`site/`](site/index.html).
