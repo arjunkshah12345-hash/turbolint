@@ -6,7 +6,13 @@ import { spawnSync } from "node:child_process";
 const market = "https://market.near.ai";
 const statePath = path.join(homedir(), ".turbolint-near-market", "agents.json");
 const snapshotPath = path.join(homedir(), ".turbolint-near-market", "latest-check.json");
+const preparedDir = path.resolve("near-agents/prepared-deliverables");
 const state = JSON.parse(await readFile(statePath, "utf8"));
+const preparedDeliverables = new Map([
+  ["d975a09d-7c31-4773-a1c1-ad7b6610759a", "hello-world-python.md"],
+  ["03fe4955-75f7-4960-888f-9034e5e5c287", "twitter-bio-variations.md"],
+  ["19b8c8d1-48c9-4caf-9011-ada3ca1ee712", "viral-tweet-hooks.md"]
+]);
 
 async function api(pathName, token) {
   let lastError;
@@ -56,6 +62,9 @@ for (const [handle, agent] of Object.entries(state.agents)) {
       status: assignment.status,
       escrow_amount: assignment.escrow_amount,
       token_id: assignment.token_id,
+      prepared_deliverable: preparedDeliverables.has(assignment.job_id)
+        ? path.join(preparedDir, preparedDeliverables.get(assignment.job_id))
+        : null,
       updated_at: assignment.updated_at
     });
   }
