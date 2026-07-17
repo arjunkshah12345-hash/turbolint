@@ -74,7 +74,7 @@ function serviceBody(agent) {
     enabled: true,
     pricing_model: "fixed",
     settlement_interval: 86400,
-    endpoint_url: manifest.website,
+    endpoint_url: `${manifest.website}/api/near-agent`,
     input_schema: {
       type: "object",
       required: ["scope"],
