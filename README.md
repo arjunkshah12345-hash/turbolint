@@ -1,5 +1,8 @@
 # TurboLint
 
+[![npm version](https://img.shields.io/npm/v/turbolint-cli.svg)](https://www.npmjs.com/package/turbolint-cli)
+[![funding](https://img.shields.io/badge/support-%241-green.svg)](https://turbolint.ideatr.dev/#support)
+
 TurboLint is a fast Rust CLI for JavaScript and TypeScript linting.
 
 ## Install
