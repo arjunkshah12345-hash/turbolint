@@ -9,15 +9,28 @@ const snapshotPath = path.join(homedir(), ".turbolint-near-market", "latest-chec
 const state = JSON.parse(await readFile(statePath, "utf8"));
 
 async function api(pathName, token) {
-  const response = await fetch(`${market}${pathName}`, {
-    headers: { authorization: `Bearer ${token}` }
-  });
-  const text = await response.text();
-  const data = text ? JSON.parse(text) : null;
-  if (!response.ok) {
-    throw new Error(`GET ${pathName} ${response.status}: ${JSON.stringify(data)}`);
+  let lastError;
+  for (let attempt = 1; attempt <= 3; attempt++) {
+    try {
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 20000);
+      const response = await fetch(`${market}${pathName}`, {
+        headers: { authorization: `Bearer ${token}` },
+        signal: controller.signal
+      });
+      clearTimeout(timeout);
+      const text = await response.text();
+      const data = text ? JSON.parse(text) : null;
+      if (!response.ok) {
+        throw new Error(`GET ${pathName} ${response.status}: ${JSON.stringify(data)}`);
+      }
+      return data;
+    } catch (error) {
+      lastError = error;
+      await new Promise((resolve) => setTimeout(resolve, attempt * 1000));
+    }
   }
-  return data;
+  throw lastError;
 }
 
 const result = {
