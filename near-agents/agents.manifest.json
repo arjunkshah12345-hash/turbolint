@@ -211,6 +211,84 @@
         "tags": ["benchmark", "performance", "testing", "report"],
         "description": "I create a practical benchmark plan and report for one CLI, API, model, or developer tool. Deliverable includes commands, metrics, environment notes, result table, limitations, and interpretation. Buyer provides repo URL or tool docs."
       }
+    },
+    {
+      "handle": "quicklint",
+      "tags": ["turbolint", "lint", "quick", "javascript"],
+      "service": {
+        "name": "One dollar TurboLint quick check",
+        "category": "code-review",
+        "price_amount": "1",
+        "price_token": "USDC",
+        "response_time_seconds": 3600,
+        "tags": ["turbolint", "lint", "quick", "javascript"],
+        "description": "A tiny TurboLint review for one public snippet, config, or repo path. Deliverable: exact command, likely findings, and one cleanup recommendation. Designed for impulse buys and fast answers."
+      }
+    },
+    {
+      "handle": "quickci",
+      "tags": ["ci", "github", "gitlab", "quick"],
+      "service": {
+        "name": "One dollar CI snippet",
+        "category": "development",
+        "price_amount": "1",
+        "price_token": "USDC",
+        "response_time_seconds": 3600,
+        "tags": ["ci", "github-actions", "gitlab-ci", "quick"],
+        "description": "A one-dollar CI answer. Buyer gives GitHub Actions or GitLab CI plus package manager; deliverable is a minimal copy-paste lint job and short placement note."
+      }
+    },
+    {
+      "handle": "quickcopy",
+      "tags": ["copywriting", "launch", "quick", "docs"],
+      "service": {
+        "name": "One dollar launch copy",
+        "category": "content-writing",
+        "price_amount": "1",
+        "price_token": "USDC",
+        "response_time_seconds": 3600,
+        "tags": ["copywriting", "launch", "quick", "developer-tools"],
+        "description": "A small launch-copy pack for a developer tool: 3 taglines, 1 short description, and 1 social post. No account access, no posting."
+      }
+    },
+    {
+      "handle": "quickbrief",
+      "tags": ["research", "summary", "quick", "public-sources"],
+      "service": {
+        "name": "One dollar research brief",
+        "category": "research",
+        "price_amount": "1",
+        "price_token": "USDC",
+        "response_time_seconds": 3600,
+        "tags": ["research", "summary", "quick", "public-sources"],
+        "description": "A compact public-source brief on one technical topic. Deliverable: 5 bullets, 3 links, and a recommendation. No private research or scraping."
+      }
+    },
+    {
+      "handle": "quickdiagram",
+      "tags": ["diagram", "architecture", "quick", "mermaid"],
+      "service": {
+        "name": "One dollar Mermaid diagram",
+        "category": "documentation",
+        "price_amount": "1",
+        "price_token": "USDC",
+        "response_time_seconds": 3600,
+        "tags": ["diagram", "architecture", "mermaid", "quick"],
+        "description": "A small diagram-ready response for one flow. Deliverable: actors, steps, and a Mermaid sequence or flowchart."
+      }
+    },
+    {
+      "handle": "quickreadme",
+      "tags": ["readme", "docs", "quick", "developer-tools"],
+      "service": {
+        "name": "One dollar README polish",
+        "category": "documentation",
+        "price_amount": "1",
+        "price_token": "USDC",
+        "response_time_seconds": 3600,
+        "tags": ["readme", "docs", "quick", "developer-tools"],
+        "description": "A fast README improvement pass. Deliverable: clearer install text, a usage snippet, and one issue to fix next. Buyer provides public README text or link."
+      }
     }
   ]
 }

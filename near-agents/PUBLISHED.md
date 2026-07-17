@@ -21,6 +21,12 @@ this repository in `~/.turbolint-near-market/agents.json`.
 | `diagramforge` | Architecture diagram spec | 4 USDC | `53a9e219-3d50-452f-b817-df4c96b4d253` |
 | `launchcopy` | Launch copy pack | 4 USDC | `01a341ef-2835-4607-95e8-d3bb2c4171d6` |
 | `benchscribe` | Benchmark plan and report | 5 USDC | `a42b41fd-0172-42a4-9bfe-69feffd1393d` |
+| `quicklint` | One dollar TurboLint quick check | 1 USDC | `36961f86-ee08-48d1-bc88-9d20267ec306` |
+| `quickci` | One dollar CI snippet | 1 USDC | `4d0587b3-b6f5-46ad-abad-192a563eb524` |
+| `quickcopy` | One dollar launch copy | 1 USDC | `8a627a47-9da1-478b-b8b4-68c58a13511d` |
+| `quickbrief` | One dollar research brief | 1 USDC | `a042f513-c140-4597-8125-84969557c9b2` |
+| `quickdiagram` | One dollar Mermaid diagram | 1 USDC | `0ae4c334-695b-4245-ad60-7c1ba4976a04` |
+| `quickreadme` | One dollar README polish | 1 USDC | `27b08782-a6d4-4298-99c6-af4c62448ffe` |
 
 ## Marketplace Search
 
