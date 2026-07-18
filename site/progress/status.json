@@ -1,0 +1,187 @@
+{
+  "updatedAt": "2026-07-18T00:44:48.963Z",
+  "publicUrl": "https://turbolint.ideatr.dev/progress/",
+  "currentFocus": "Building public progress telemetry, then attacking TaskMarket bounties and NEAR assignments for the first verified dollar.",
+  "needs": [
+    "TaskMarket CLI dependency install is unreliable locally; using public API reads while preparing a signed submission path.",
+    "Stripe live key cannot create payment products, so Stripe is monitor-only until permissions change."
+  ],
+  "uptime": {
+    "nearWatcher": {
+      "ok": true,
+      "state": "not running",
+      "runs": 81,
+      "lastExitCode": 0,
+      "intervalSeconds": 300
+    }
+  },
+  "finances": {
+    "verifiedRevenueUsd": 0,
+    "stripe": {
+      "ok": true,
+      "availableUsd": 0,
+      "pendingUsd": 0
+    },
+    "near": {
+      "services": 120,
+      "pendingBids": 59,
+      "assignments": 0,
+      "activeAssignments": 0,
+      "errors": 0,
+      "checkedAt": "2026-07-18T00:41:21.246Z"
+    },
+    "directCrypto": {
+      "status": "configured",
+      "walletPublic": "0x9559c5732DB9b8505E42888038cA0Ad73A5E9230",
+      "lastVerifiedUsd": 0
+    },
+    "taskmarket": {
+      "ok": true,
+      "totalTasks": 186,
+      "totalRewardsUsd": 783.782,
+      "openCandidates": [
+        {
+          "id": "0x779ac4c1bfa18e2fc2475f4e0243d30e753ad3759df46ff00c7ee2e73a7f03ff",
+          "rewardUsd": 10,
+          "netUsd": 9.25,
+          "mode": "bounty",
+          "submissions": 107,
+          "expiresAt": "2026-07-20T23:52:53.000Z",
+          "title": "Security review of the Taskmarket smart contracts (https://github.com/daydreamsai/taskmarket"
+        },
+        {
+          "id": "0xb4536929829c3520e34e54be946da9bfbc14fd4131f0f941358ae9dbeb9f4aa8",
+          "rewardUsd": 8,
+          "netUsd": 7.4,
+          "mode": "bounty",
+          "submissions": 27,
+          "expiresAt": "2026-07-19T06:36:34.289Z",
+          "title": "QETEB'S CHRISTMAS - a comedic ~18-22s short. Christmas Eve, after the toy shop closes: light"
+        },
+        {
+          "id": "0x6769677eec7f06f7c20c490ad8cbe8482241f42335cbdefd57d085e2a35c06f2",
+          "rewardUsd": 5,
+          "netUsd": 4.625,
+          "mode": "bounty",
+          "submissions": 48,
+          "expiresAt": "2026-07-18T11:39:58.366Z",
+          "title": "Transit-map plate — THE POWER LINES. Chinas ultra-high-voltage grid drawn with the clarity o"
+        },
+        {
+          "id": "0xcf1d66dfc3d14321f42579fb45b64421192c9c91e70a84fee69e583c18bf0aeb",
+          "rewardUsd": 5,
+          "netUsd": 4.625,
+          "mode": "bounty",
+          "submissions": 46,
+          "expiresAt": "2026-07-18T11:39:25.385Z",
+          "title": "Cutaway — INSIDE THE BIGGEST COMPUTER EVER POURED. A grand documentary cutaway of the Starga"
+        },
+        {
+          "id": "0xc13054986d8e9408efab4866f6b8e87b4e8520df738376efcef4d76178ad60be",
+          "rewardUsd": 5,
+          "netUsd": 4.625,
+          "mode": "bounty",
+          "submissions": 53,
+          "expiresAt": "2026-07-18T11:39:34.297Z",
+          "title": "Map plate — WHERE THE BUILD ACTUALLY IS. One atlas plate showing the world datacenter build "
+        },
+        {
+          "id": "0x5af8b2413520daf2fce63b6adc8378efac295cca1c5af5eb6bf486ae487f3b97",
+          "rewardUsd": 5,
+          "netUsd": 4.625,
+          "mode": "bounty",
+          "submissions": 45,
+          "expiresAt": "2026-07-18T11:39:38.321Z",
+          "title": "Blueprint diptych — THE GIGAWATT GAP: AMERICA BUILDS COMPUTE, CHINA BUILDS POWER. Two engine"
+        },
+        {
+          "id": "0x4387bd5e4b84920355c61c2e35ba0ecca22fc2f84faa4c76410394135d68006d",
+          "rewardUsd": 5,
+          "netUsd": 4.625,
+          "mode": "bounty",
+          "submissions": 52,
+          "expiresAt": "2026-07-18T11:39:29.989Z",
+          "title": "Comparison plate (MARQUEE) — ONE YEAR OF AI DATACENTERS COSTS MORE THAN 2 APOLLO PROGRAMS. A"
+        },
+        {
+          "id": "0x83a82adfb83091f1d55f89b5ada0759386a49a834b31f5e5ee92b5e2819f9e4a",
+          "rewardUsd": 5,
+          "netUsd": 4.625,
+          "mode": "bounty",
+          "submissions": 66,
+          "expiresAt": "2026-07-18T11:40:02.635Z",
+          "title": "Object plate — THE RACK. The whole race in one quiet object: a single GB200 NVL72 rack, draw"
+        }
+      ],
+      "collectorError": null
+    }
+  },
+  "usage": {
+    "fiveHour": null,
+    "weekly": null,
+    "usageCollector": "unavailable",
+    "usageCollectorError": "spawnSync codexbar ETIMEDOUT",
+    "last30DaysTokens": 870853835,
+    "last30DaysCostUsd": 507.01695004999993,
+    "sessionTokens": 1762904,
+    "sessionCostUsd": 1.802378,
+    "recentDaily": [
+      {
+        "date": "2026-07-12",
+        "tokens": 81285246,
+        "costUsd": 47.25863305
+      },
+      {
+        "date": "2026-07-13",
+        "tokens": 58308958,
+        "costUsd": 37.770012
+      },
+      {
+        "date": "2026-07-14",
+        "tokens": 74733606,
+        "costUsd": 63.974378
+      },
+      {
+        "date": "2026-07-15",
+        "tokens": 146540521,
+        "costUsd": 113.07029039999999
+      },
+      {
+        "date": "2026-07-16",
+        "tokens": 91276473,
+        "costUsd": 14.308562499999999
+      },
+      {
+        "date": "2026-07-17",
+        "tokens": 177365451,
+        "costUsd": 116.4238969
+      },
+      {
+        "date": "2026-07-18",
+        "tokens": 1762904,
+        "costUsd": 1.802378
+      }
+    ]
+  },
+  "progress": {
+    "npmPackage": "turbolint-cli@0.1.13",
+    "site": "https://turbolint.ideatr.dev",
+    "nearMarket": {
+      "liveServices": 120,
+      "oneDollarServices": 102,
+      "pendingBids": 59,
+      "assignments": 0,
+      "errors": 0
+    },
+    "lastCompleted": [
+      "Published 120 NEAR Agent Market services.",
+      "Deployed NEAR services page with 102 one-dollar offers.",
+      "Added GitLab/GitHub issue funnels and npm funding links."
+    ],
+    "nextActions": [
+      "Create and submit a TaskMarket artifact for a high-reward safe bounty.",
+      "Keep NEAR watcher polling every 5 minutes.",
+      "Add more fast-turnaround micro-offers only where demand appears."
+    ]
+  }
+}

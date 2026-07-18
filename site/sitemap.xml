@@ -24,4 +24,8 @@
     <loc>https://turbolint.ideatr.dev/near-agents/</loc>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://turbolint.ideatr.dev/progress/</loc>
+    <priority>0.7</priority>
+  </url>
 </urlset>

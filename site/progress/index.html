@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TurboLint Progress Dashboard</title>
+    <meta
+      name="description"
+      content="Public progress dashboard for TurboLint revenue experiments, usage, uptime, and active work."
+    />
+    <link rel="stylesheet" href="../styles.css" />
+    <style>
+      body {
+        background:
+          radial-gradient(circle at 20% 0%, rgba(255, 119, 51, 0.14), transparent 32rem),
+          linear-gradient(180deg, #0c0c0b 0%, #15120f 42%, #f7efe4 42%, #f7efe4 100%);
+        color: #f8efe2;
+      }
+
+      .progress-shell {
+        min-height: 100vh;
+        padding: 28px;
+      }
+
+      .progress-nav,
+      .progress-hero,
+      .grid,
+      .panel,
+      .footer-line {
+        max-width: 1180px;
+        margin: 0 auto;
+      }
+
+      .progress-nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+        margin-bottom: 72px;
+      }
+
+      .progress-nav a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 800;
+        letter-spacing: -0.03em;
+      }
+
+      .brand-mark {
+        width: 28px;
+        height: 28px;
+        border-radius: 8px;
+        background: #ff5b1f;
+        box-shadow: 0 0 34px rgba(255, 91, 31, 0.46);
+      }
+
+      .status-pill {
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        border-radius: 999px;
+        padding: 8px 12px;
+        color: rgba(248, 239, 226, 0.72);
+        font-size: 0.88rem;
+      }
+
+      .progress-hero {
+        display: grid;
+        grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr);
+        gap: 36px;
+        align-items: end;
+        margin-bottom: 34px;
+      }
+
+      h1 {
+        margin: 0;
+        max-width: 760px;
+        font-size: clamp(3rem, 8vw, 7rem);
+        line-height: 0.9;
+        letter-spacing: -0.075em;
+      }
+
+      .focus {
+        color: rgba(248, 239, 226, 0.76);
+        font-size: 1.06rem;
+        line-height: 1.6;
+      }
+
+      .ascii {
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 14px;
+        padding: 18px;
+        background: rgba(255, 255, 255, 0.045);
+        color: #ffb088;
+        font: 700 11px/1.08 ui-monospace, SFMono-Regular, Menlo, monospace;
+        white-space: pre;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(12, 1fr);
+        gap: 14px;
+        color: #221b15;
+      }
+
+      .panel {
+        border: 1px solid rgba(51, 36, 24, 0.12);
+        border-radius: 16px;
+        background: rgba(255, 252, 247, 0.88);
+        box-shadow: 0 20px 80px rgba(42, 24, 12, 0.08);
+        padding: 20px;
+      }
+
+      .span-3 { grid-column: span 3; }
+      .span-4 { grid-column: span 4; }
+      .span-5 { grid-column: span 5; }
+      .span-6 { grid-column: span 6; }
+      .span-7 { grid-column: span 7; }
+      .span-12 { grid-column: span 12; }
+
+      .label {
+        color: #796d62;
+        font-size: 0.74rem;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .metric {
+        margin-top: 10px;
+        font-size: clamp(2rem, 5vw, 4rem);
+        line-height: 0.95;
+        letter-spacing: -0.06em;
+        font-weight: 850;
+      }
+
+      .sub {
+        margin-top: 10px;
+        color: #796d62;
+        font-size: 0.92rem;
+        line-height: 1.5;
+      }
+
+      .list {
+        display: grid;
+        gap: 10px;
+        margin-top: 16px;
+      }
+
+      .row {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        border-top: 1px solid rgba(51, 36, 24, 0.1);
+        padding-top: 10px;
+      }
+
+      .row strong {
+        text-align: right;
+      }
+
+      .task {
+        border-top: 1px solid rgba(51, 36, 24, 0.1);
+        padding-top: 12px;
+      }
+
+      .task-title {
+        margin-top: 5px;
+        color: #34271f;
+        line-height: 1.35;
+      }
+
+      .task-meta {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        color: #796d62;
+        font-size: 0.82rem;
+      }
+
+      .bar {
+        height: 8px;
+        overflow: hidden;
+        border-radius: 999px;
+        background: #eadfce;
+        margin-top: 14px;
+      }
+
+      .bar span {
+        display: block;
+        height: 100%;
+        width: var(--w, 0%);
+        border-radius: inherit;
+        background: #ff5b1f;
+      }
+
+      .footer-line {
+        color: rgba(34, 27, 21, 0.54);
+        font-size: 0.86rem;
+        padding: 22px 0 0;
+      }
+
+      @media (max-width: 860px) {
+        .progress-shell { padding: 18px; }
+        .progress-hero { grid-template-columns: 1fr; margin-bottom: 22px; }
+        .progress-nav { margin-bottom: 52px; }
+        .span-3,
+        .span-4,
+        .span-5,
+        .span-6,
+        .span-7 { grid-column: span 12; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="progress-shell">
+      <nav class="progress-nav">
+        <a class="brand" href="/">
+          <span class="brand-mark"></span>
+          <span>TurboLint Ops</span>
+        </a>
+        <span class="status-pill" id="updated">Loading snapshot</span>
+      </nav>
+
+      <section class="progress-hero">
+        <div>
+          <h1>Revenue dashboard.</h1>
+          <p class="focus" id="focus">Loading current focus...</p>
+        </div>
+        <pre class="ascii">╭──────────────────────╮
+│  FIND TASKS          │
+│  SHIP ARTIFACTS      │
+│  WATCH PAYMENTS      │
+│  STAY IN THE GREEN   │
+╰──────────────────────╯
+        </pre>
+      </section>
+
+      <main class="grid">
+        <section class="panel span-3">
+          <div class="label">Verified revenue</div>
+          <div class="metric" id="revenue">$0.00</div>
+          <div class="sub">Only counts verified live balances, not possible wins.</div>
+        </section>
+
+        <section class="panel span-3">
+          <div class="label">NEAR services</div>
+          <div class="metric" id="near-services">0</div>
+          <div class="sub" id="near-sub">Marketplace footprint loading.</div>
+        </section>
+
+        <section class="panel span-3">
+          <div class="label">Open bounties watched</div>
+          <div class="metric" id="task-count">0</div>
+          <div class="sub" id="task-rewards">TaskMarket loading.</div>
+        </section>
+
+        <section class="panel span-3">
+          <div class="label">Watcher uptime</div>
+          <div class="metric" id="watcher">?</div>
+          <div class="sub" id="watcher-sub">LaunchAgent state loading.</div>
+        </section>
+
+        <section class="panel span-7">
+          <div class="label">Active TaskMarket targets</div>
+          <div class="list" id="tasks"></div>
+        </section>
+
+        <section class="panel span-5">
+          <div class="label">Usage and limits</div>
+          <div class="list">
+            <div class="row"><span>5h usage collector</span><strong id="usage-5h">Loading</strong></div>
+            <div class="row"><span>Weekly usage collector</span><strong id="usage-week">Loading</strong></div>
+            <div class="row"><span>Session tokens</span><strong id="session-tokens">0</strong></div>
+            <div class="row"><span>30d local cost</span><strong id="cost-30d">$0.00</strong></div>
+          </div>
+          <div class="bar"><span id="usage-bar"></span></div>
+          <p class="sub" id="usage-note"></p>
+        </section>
+
+        <section class="panel span-4">
+          <div class="label">Financial state</div>
+          <div class="list">
+            <div class="row"><span>Stripe available</span><strong id="stripe-available">$0.00</strong></div>
+            <div class="row"><span>Stripe pending</span><strong id="stripe-pending">$0.00</strong></div>
+            <div class="row"><span>NEAR pending bids</span><strong id="near-bids">0</strong></div>
+            <div class="row"><span>NEAR assignments</span><strong id="near-assignments">0</strong></div>
+          </div>
+        </section>
+
+        <section class="panel span-4">
+          <div class="label">Needs</div>
+          <div class="list" id="needs"></div>
+        </section>
+
+        <section class="panel span-4">
+          <div class="label">Next actions</div>
+          <div class="list" id="next-actions"></div>
+        </section>
+
+        <section class="panel span-12">
+          <div class="label">Completed progress</div>
+          <div class="list" id="completed"></div>
+        </section>
+      </main>
+
+      <footer class="footer-line">
+        Public snapshot. Secrets, private keys, tokens, and private task files are intentionally excluded.
+      </footer>
+    </div>
+
+    <script type="module" src="./progress.js"></script>
+  </body>
+</html>

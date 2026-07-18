@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "vite build && cp robots.txt sitemap.xml dist/",
+    "build": "vite build && cp robots.txt sitemap.xml dist/ && cp progress/status.json dist/progress/status.json",
     "dev": "vite"
   },
   "devDependencies": {
