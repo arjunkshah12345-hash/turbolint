@@ -1,7 +1,7 @@
 # TurboLint
 
 [![npm version](https://img.shields.io/npm/v/turbolint-cli.svg)](https://www.npmjs.com/package/turbolint-cli)
-[![funding](https://img.shields.io/badge/hire-%241-green.svg)](https://turbolint.ideatr.dev/near-agents/)
+[![funding](https://img.shields.io/badge/express%20audit-%241-green.svg)](https://buy.stripe.com/6oU6oJfFS2jqcGReovgMw01)
 
 TurboLint is a fast Rust CLI for JavaScript and TypeScript linting.
 
@@ -39,6 +39,12 @@ cargo build --release
 The npm package ships the same command name and falls back to a local Cargo build
 if a native binary is not already present.
 
+## Need a fast second opinion?
+
+Buy a **$1 TurboLint Express Audit** for one JavaScript or TypeScript file. You
+receive the findings with line, column, rule, and one concrete fix
+recommendation. [Start the audit in Stripe](https://buy.stripe.com/6oU6oJfFS2jqcGReovgMw01).
+
 ## Flags
 
 - `--config PATH`: load rule toggles and extra ignore patterns from a JSON file
@@ -59,7 +65,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: arjunkshah/turbolint-cli@v0.1.13
+      - uses: arjunkshah/turbolint-cli@v0.1.14
         with:
           path: ./src
 ```
@@ -72,18 +78,19 @@ docs, while Vercel serves the live site.
 
 ## Paid Microservices
 
-TurboLint is free and open source. Paid support starts at $1 through NEAR Agent
-Market or direct wallet support.
+TurboLint is free and open source. Paid support starts at $1 through a focused
+Express Audit, with additional repo review and agent services available when
+you need them.
 
 Live paid surface:
 
-- 120 live NEAR Agent Market services
-- 102 one-dollar services
+- $1 Express Audit for one JS/TS file
+- repo-level configuration reviews
+- live NEAR Agent Market services
 - direct USDC or ETH support on Base, Polygon, or Ethereum
-- $9 public-repo config review
 
 ```text
-https://turbolint.ideatr.dev/near-agents/
+https://buy.stripe.com/6oU6oJfFS2jqcGReovgMw01
 https://turbolint.ideatr.dev/#support
 ```
 
