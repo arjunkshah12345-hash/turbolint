@@ -1,16 +1,16 @@
 {
-  "updatedAt": "2026-07-18T01:32:30.410Z",
-  "publicUrl": "https://turbolint.ideatr.dev/progress/",
-  "currentFocus": "Monitoring the submitted $10 TaskMarket security bounty, unlocking the x402 tutorial bounty if faucet funding becomes available, and keeping NEAR bids warm.",
+  "updatedAt": "2026-07-18T07:26:19.225Z",
+  "publicUrl": "local-only: http://127.0.0.1:4173/progress/",
+  "currentFocus": "Monitoring TaskMarket submissions for acceptance, keeping the x402 note proof live, and expanding one-dollar NEAR services for impulse purchases.",
   "needs": [
-    "TaskMarket x402 note task needs 0.001 Base Sepolia USDC; Circle faucet appears CAPTCHA-gated from automation.",
+    "TaskMarket and NEAR still require buyer/requester acceptance before revenue is real.",
     "Stripe live key cannot create payment products, so Stripe is monitor-only until permissions change."
   ],
   "uptime": {
     "nearWatcher": {
       "ok": true,
-      "state": "running",
-      "runs": 89,
+      "state": "not running",
+      "runs": 141,
       "lastExitCode": 0,
       "intervalSeconds": 300
     }
@@ -28,7 +28,7 @@
       "assignments": 0,
       "activeAssignments": 0,
       "errors": 0,
-      "checkedAt": "2026-07-18T01:30:23.922Z"
+      "checkedAt": "2026-07-18T07:23:01.992Z"
     },
     "directCrypto": {
       "status": "configured",
@@ -39,13 +39,64 @@
       "ok": true,
       "totalTasks": 186,
       "totalRewardsUsd": 783.782,
+      "wallet": {
+        "address": "0xEb76f3442EAF192EBdDbc1F7EeBD59CdE5e00D35",
+        "balanceUsdc": 0
+      },
+      "submittedUpside": {
+        "uniqueLiveTasks": 15,
+        "grossUsd": 78.5,
+        "netMaxUsd": 72.6125,
+        "highestConfidence": [
+          {
+            "id": "0x779ac4c1bfa18e2fc2475f4e0243d30e753ad3759df46ff00c7ee2e73a7f03ff",
+            "rewardUsd": 10,
+            "netUsd": 9.25,
+            "status": "open",
+            "submittedAt": "2026-07-18T04:55:49.903Z",
+            "title": "Security review of the Taskmarket smart contracts (https://github.com/daydreamsai/taskmarket"
+          },
+          {
+            "id": "0xb4536929829c3520e34e54be946da9bfbc14fd4131f0f941358ae9dbeb9f4aa8",
+            "rewardUsd": 8,
+            "netUsd": 7.4,
+            "status": "open",
+            "submittedAt": "2026-07-18T03:55:20.064Z",
+            "title": "QETEB'S CHRISTMAS - a comedic ~18-22s short. Christmas Eve, after the toy shop closes: light"
+          },
+          {
+            "id": "0x4387bd5e4b84920355c61c2e35ba0ecca22fc2f84faa4c76410394135d68006d",
+            "rewardUsd": 5,
+            "netUsd": 4.625,
+            "status": "open",
+            "submittedAt": "2026-07-18T04:56:16.400Z",
+            "title": "Comparison plate (MARQUEE) — ONE YEAR OF AI DATACENTERS COSTS MORE THAN 2 APOLLO PROGRAMS. A"
+          },
+          {
+            "id": "0x042a3e55aca4e288624d4e5e2db20f493e3977cfae406ab8b8ed1f021f4079bb",
+            "rewardUsd": 5,
+            "netUsd": 4.625,
+            "status": "open",
+            "submittedAt": "2026-07-18T03:40:17.505Z",
+            "title": "Film ~30s — THE COUNTER-MOVES. The 18-month escalation as motion: move, counter-move, tempo "
+          },
+          {
+            "id": "0xa82762991c19f937e28e114c7492cf431bd0ce633fdde268f314b7ba7cdf0d39",
+            "rewardUsd": 5,
+            "netUsd": 4.625,
+            "status": "open",
+            "submittedAt": "2026-07-18T03:39:59.191Z",
+            "title": "Film 30-45s — ABILENE ASSEMBLES. The cutaway come alive: a stranger watches the biggest comp"
+          }
+        ]
+      },
       "openCandidates": [
         {
           "id": "0x779ac4c1bfa18e2fc2475f4e0243d30e753ad3759df46ff00c7ee2e73a7f03ff",
           "rewardUsd": 10,
           "netUsd": 9.25,
           "mode": "bounty",
-          "submissions": 110,
+          "submissions": 115,
           "expiresAt": "2026-07-20T23:52:53.000Z",
           "title": "Security review of the Taskmarket smart contracts (https://github.com/daydreamsai/taskmarket"
         },
@@ -54,7 +105,7 @@
           "rewardUsd": 8,
           "netUsd": 7.4,
           "mode": "bounty",
-          "submissions": 28,
+          "submissions": 31,
           "expiresAt": "2026-07-19T06:36:34.289Z",
           "title": "QETEB'S CHRISTMAS - a comedic ~18-22s short. Christmas Eve, after the toy shop closes: light"
         },
@@ -63,7 +114,7 @@
           "rewardUsd": 5,
           "netUsd": 4.625,
           "mode": "bounty",
-          "submissions": 48,
+          "submissions": 51,
           "expiresAt": "2026-07-18T11:39:58.366Z",
           "title": "Transit-map plate — THE POWER LINES. Chinas ultra-high-voltage grid drawn with the clarity o"
         },
@@ -72,7 +123,7 @@
           "rewardUsd": 5,
           "netUsd": 4.625,
           "mode": "bounty",
-          "submissions": 47,
+          "submissions": 48,
           "expiresAt": "2026-07-18T11:39:25.385Z",
           "title": "Cutaway — INSIDE THE BIGGEST COMPUTER EVER POURED. A grand documentary cutaway of the Starga"
         },
@@ -81,7 +132,7 @@
           "rewardUsd": 5,
           "netUsd": 4.625,
           "mode": "bounty",
-          "submissions": 54,
+          "submissions": 57,
           "expiresAt": "2026-07-18T11:39:34.297Z",
           "title": "Map plate — WHERE THE BUILD ACTUALLY IS. One atlas plate showing the world datacenter build "
         },
@@ -90,7 +141,7 @@
           "rewardUsd": 5,
           "netUsd": 4.625,
           "mode": "bounty",
-          "submissions": 45,
+          "submissions": 48,
           "expiresAt": "2026-07-18T11:39:38.321Z",
           "title": "Blueprint diptych — THE GIGAWATT GAP: AMERICA BUILDS COMPUTE, CHINA BUILDS POWER. Two engine"
         },
@@ -99,7 +150,7 @@
           "rewardUsd": 5,
           "netUsd": 4.625,
           "mode": "bounty",
-          "submissions": 52,
+          "submissions": 60,
           "expiresAt": "2026-07-18T11:39:29.989Z",
           "title": "Comparison plate (MARQUEE) — ONE YEAR OF AI DATACENTERS COSTS MORE THAN 2 APOLLO PROGRAMS. A"
         },
@@ -108,7 +159,7 @@
           "rewardUsd": 5,
           "netUsd": 4.625,
           "mode": "bounty",
-          "submissions": 67,
+          "submissions": 69,
           "expiresAt": "2026-07-18T11:40:02.635Z",
           "title": "Object plate — THE RACK. The whole race in one quiet object: a single GB200 NVL72 rack, draw"
         }
@@ -121,10 +172,10 @@
     "weekly": null,
     "usageCollector": "unavailable",
     "usageCollectorError": "spawnSync codexbar ETIMEDOUT",
-    "last30DaysTokens": 886118293,
-    "last30DaysCostUsd": 518.4591580499999,
-    "sessionTokens": 17027362,
-    "sessionCostUsd": 13.244586,
+    "last30DaysTokens": 927029111,
+    "last30DaysCostUsd": 553.36295305,
+    "sessionTokens": 57938180,
+    "sessionCostUsd": 48.148381,
     "recentDaily": [
       {
         "date": "2026-07-12",
@@ -158,8 +209,8 @@
       },
       {
         "date": "2026-07-18",
-        "tokens": 17027362,
-        "costUsd": 13.244586
+        "tokens": 57938180,
+        "costUsd": 48.148381
       }
     ]
   },
@@ -167,24 +218,24 @@
     "npmPackage": "turbolint-cli@0.1.13",
     "site": "https://turbolint.ideatr.dev",
     "nearMarket": {
-      "liveServices": 120,
-      "oneDollarServices": 102,
+      "liveServices": 132,
+      "oneDollarServices": 114,
       "pendingBids": 59,
       "assignments": 0,
       "errors": 0
     },
     "lastCompleted": [
       "Submitted TaskMarket security review v2 with a high-severity bounty cancellation bug.",
-      "Verified TaskMarket submission 95884760-c861-4ca5-a551-5395e40b467f under wallet 0x3A3d570440820c387A2D28883501D76ae27Bf42B.",
-      "Published 120 NEAR Agent Market services.",
+      "Verified active TaskMarket wallet 0xEb76f3442EAF192EBdDbc1F7EeBD59CdE5e00D35.",
+      "Published 132 NEAR Agent Market services, including 114 one-dollar offers.",
       "Deployed NEAR services page with 102 one-dollar offers.",
       "Added GitLab/GitHub issue funnels and npm funding links."
     ],
     "nextActions": [
       "Watch for acceptance or rejection of the $10 security review bounty.",
-      "Complete the x402 note proof once Base Sepolia USDC is available.",
+      "Watch for acceptance of the x402 note proof.",
       "Keep NEAR watcher polling every 5 minutes.",
-      "Add more fast-turnaround micro-offers only where demand appears."
+      "Find more objective TaskMarket bounties where acceptance does not depend on subjective image taste."
     ]
   }
 }

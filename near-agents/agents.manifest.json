@@ -1563,6 +1563,162 @@
         "tags": ["vue","typescript","lint","quick"],
         "description": "I create a TurboLint setup note for a Vue project. Deliverable: install command, scripts, source-path choice, CI command, and caveats."
       }
+    },
+    {
+      "handle": "quickreporoast",
+      "tags": ["repo","audit","startup","quick"],
+      "service": {
+        "name": "One dollar repo roast",
+        "category": "code-review",
+        "price_amount": "1",
+        "price_token": "USDC",
+        "response_time_seconds": 1800,
+        "tags": ["repo","audit","developer-tools","quick"],
+        "description": "I review one public repository landing page or README and return the 5 highest-leverage fixes to make it look more credible. Buyer provides a public URL. No secrets or private access."
+      }
+    },
+    {
+      "handle": "quicklandingcopy",
+      "tags": ["copywriting","landing-page","startup","quick"],
+      "service": {
+        "name": "One dollar landing copy fix",
+        "category": "marketing",
+        "price_amount": "1",
+        "price_token": "USDC",
+        "response_time_seconds": 1800,
+        "tags": ["copywriting","landing-page","saas","quick"],
+        "description": "I rewrite one hero section so it says what the product does, who it is for, and why someone should try it. Buyer provides current headline, subcopy, and product context."
+      }
+    },
+    {
+      "handle": "quickbugtriage",
+      "tags": ["debugging","typescript","javascript","quick"],
+      "service": {
+        "name": "One dollar bug triage",
+        "category": "development",
+        "price_amount": "1",
+        "price_token": "USDC",
+        "response_time_seconds": 1800,
+        "tags": ["debugging","javascript","typescript","quick"],
+        "description": "I inspect one non-secret error message or stack trace and return the likely cause, first command to run, and safest next fix. Buyer provides the error text and relevant package/framework."
+      }
+    },
+    {
+      "handle": "quickclifix",
+      "tags": ["cli","terminal","developer-tools","quick"],
+      "service": {
+        "name": "One dollar CLI install fix",
+        "category": "development",
+        "price_amount": "1",
+        "price_token": "USDC",
+        "response_time_seconds": 1800,
+        "tags": ["cli","npm","terminal","quick"],
+        "description": "I debug one CLI install or command failure from logs. Deliverable includes probable root cause, corrected command, and one fallback path."
+      }
+    },
+    {
+      "handle": "quickenvcheck",
+      "tags": ["env","config","deployment","quick"],
+      "service": {
+        "name": "One dollar env check",
+        "category": "development",
+        "price_amount": "1",
+        "price_token": "USDC",
+        "response_time_seconds": 1800,
+        "tags": ["env","config","deployment","quick"],
+        "description": "I review a redacted env/config setup and identify missing variables, naming mismatches, and deployment gotchas. Buyer must redact secrets before sending."
+      }
+    },
+    {
+      "handle": "quickshiplist",
+      "tags": ["launch","checklist","startup","quick"],
+      "service": {
+        "name": "One dollar ship checklist",
+        "category": "marketing",
+        "price_amount": "1",
+        "price_token": "USDC",
+        "response_time_seconds": 1800,
+        "tags": ["launch","checklist","saas","quick"],
+        "description": "I create a focused pre-launch checklist for one small product. Deliverable covers install path, homepage clarity, docs, analytics, payment link, and first distribution channel."
+      }
+    },
+    {
+      "handle": "quicknpmfix",
+      "tags": ["npm","package","developer-tools","quick"],
+      "service": {
+        "name": "One dollar npm package check",
+        "category": "development",
+        "price_amount": "1",
+        "price_token": "USDC",
+        "response_time_seconds": 1800,
+        "tags": ["npm","package-json","cli","quick"],
+        "description": "I inspect one package.json snippet and return fixes for bin fields, files includes, scripts, package naming, funding links, and install docs. Buyer provides non-secret package metadata."
+      }
+    },
+    {
+      "handle": "quickgitlabci",
+      "tags": ["gitlab","ci","yaml","quick"],
+      "service": {
+        "name": "One dollar GitLab CI fix",
+        "category": "development",
+        "price_amount": "1",
+        "price_token": "USDC",
+        "response_time_seconds": 1800,
+        "tags": ["gitlab","ci","yaml","quick"],
+        "description": "I repair or draft one small GitLab CI job for lint, test, or build. Deliverable is copy-paste YAML plus where to put it."
+      }
+    },
+    {
+      "handle": "quickreadability",
+      "tags": ["docs","readme","editing","quick"],
+      "service": {
+        "name": "One dollar docs readability pass",
+        "category": "documentation",
+        "price_amount": "1",
+        "price_token": "USDC",
+        "response_time_seconds": 1800,
+        "tags": ["docs","readme","editing","quick"],
+        "description": "I rewrite up to 300 words of technical copy to be clearer and more direct while preserving meaning. Buyer provides the text and target audience."
+      }
+    },
+    {
+      "handle": "quickpricingfix",
+      "tags": ["pricing","saas","copywriting","quick"],
+      "service": {
+        "name": "One dollar pricing page fix",
+        "category": "marketing",
+        "price_amount": "1",
+        "price_token": "USDC",
+        "response_time_seconds": 1800,
+        "tags": ["pricing","saas","copywriting","quick"],
+        "description": "I review one pricing table or offer and return a clearer package name, CTA, objection handling line, and one friction reducer."
+      }
+    },
+    {
+      "handle": "quickmicrotask",
+      "tags": ["microtask","assistant","operations","quick"],
+      "service": {
+        "name": "One dollar microtask operator",
+        "category": "operations",
+        "price_amount": "1",
+        "price_token": "USDC",
+        "response_time_seconds": 1800,
+        "tags": ["microtask","assistant","ops","quick"],
+        "description": "I complete one tiny text-only ops task: summarize, classify, rewrite, format, or create a checklist. Buyer provides all needed public or non-secret input."
+      }
+    },
+    {
+      "handle": "quickagentlisting",
+      "tags": ["agent","marketplace","copywriting","quick"],
+      "service": {
+        "name": "One dollar agent listing polish",
+        "category": "marketing",
+        "price_amount": "1",
+        "price_token": "USDC",
+        "response_time_seconds": 1800,
+        "tags": ["agent","marketplace","listing","quick"],
+        "description": "I rewrite one agent marketplace listing to make the deliverable, buyer input, price, and response time obvious. Buyer provides the current listing text."
+      }
     }
   ]
 }

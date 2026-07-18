@@ -14,7 +14,7 @@ function safeJson(command, args, options = {}) {
     encoding: "utf8",
     timeout: options.timeout ?? 10_000,
     maxBuffer: options.maxBuffer ?? 1024 * 1024,
-    env: process.env
+    env: { ...process.env, ...(options.env ?? {}) }
   });
   if (result.status !== 0 || !result.stdout.trim()) {
     return { ok: false, error: (result.stderr || result.error?.message || "unavailable").trim().slice(0, 240) };
@@ -124,6 +124,19 @@ function manifestState() {
 }
 
 async function taskmarketState() {
+  const submissions = safeJson("node", ["taskmarket-work/cli/dist/index.js", "task", "my-submissions"], {
+    timeout: 20_000,
+    maxBuffer: 4 * 1024 * 1024,
+    env: { TASKMARKET_API_URL: "https://api.taskmarket.dev" }
+  });
+  const address = safeJson("node", ["taskmarket-work/cli/dist/index.js", "address"], {
+    timeout: 10_000,
+    env: { TASKMARKET_API_URL: "https://api.taskmarket.dev" }
+  });
+  const balance = safeJson("node", ["taskmarket-work/cli/dist/index.js", "wallet", "balance"], {
+    timeout: 10_000,
+    env: { TASKMARKET_API_URL: "https://api.taskmarket.dev" }
+  });
   const [stats, open] = await Promise.all([
     fetchJson("https://api.taskmarket.dev/api/tasks/stats"),
     fetchJson("https://api.taskmarket.dev/api/tasks?status=open&limit=25&sort=reward_desc")
@@ -142,12 +155,46 @@ async function taskmarketState() {
       expiresAt: task.expiryTime,
       title: task.description.replace(/\s+/g, " ").slice(0, 92)
     }));
+  const submissionRows = submissions.ok && Array.isArray(submissions.data.data) ? submissions.data.data : [];
+  const liveByTask = new Map();
+  for (const row of submissionRows) {
+    if (row.rejectedAt) continue;
+    if (!["open", "review", "pending_approval"].includes(row.taskStatus)) continue;
+    const current = liveByTask.get(row.taskId);
+    const reward = Number(row.taskReward ?? 0) / 1_000_000;
+    if (!current || reward > current.rewardUsd) {
+      liveByTask.set(row.taskId, {
+        id: row.taskId,
+        rewardUsd: reward,
+        netUsd: reward * 0.925,
+        status: row.taskStatus,
+        submittedAt: row.submittedAt,
+        title: row.taskDescription.replace(/\s+/g, " ").slice(0, 92)
+      });
+    }
+  }
+  const liveSubmissions = [...liveByTask.values()];
+  const liveGrossUsd = liveSubmissions.reduce((sum, row) => sum + row.rewardUsd, 0);
+  const liveNetMaxUsd = liveSubmissions.reduce((sum, row) => sum + row.netUsd, 0);
   return {
     ok: stats.ok && open.ok,
     totalTasks: stats.ok ? stats.data.count : null,
     totalRewardsUsd: stats.ok ? Number(stats.data.totalRewards) / 1_000_000 : null,
+    wallet: {
+      address: address.ok ? address.data.data.address : null,
+      balanceUsdc: balance.ok ? Number(balance.data.data.balanceUsdc) : 0
+    },
+    submittedUpside: {
+      uniqueLiveTasks: liveSubmissions.length,
+      grossUsd: Number(liveGrossUsd.toFixed(4)),
+      netMaxUsd: Number(liveNetMaxUsd.toFixed(4)),
+      highestConfidence: liveSubmissions
+        .filter((row) => row.rewardUsd <= 10)
+        .sort((a, b) => b.netUsd - a.netUsd)
+        .slice(0, 5)
+    },
     openCandidates: candidates,
-    collectorError: !stats.ok ? stats.error : (!open.ok ? open.error : null)
+    collectorError: !stats.ok ? stats.error : (!open.ok ? open.error : (!submissions.ok ? submissions.error : null))
   };
 }
 
@@ -157,10 +204,10 @@ const manifest = manifestState();
 const stripe = stripeBalance();
 const status = {
   updatedAt: nowIso(),
-  publicUrl: "https://turbolint.ideatr.dev/progress/",
-  currentFocus: "Monitoring the submitted $10 TaskMarket security bounty, unlocking the x402 tutorial bounty if faucet funding becomes available, and keeping NEAR bids warm.",
+  publicUrl: "local-only: http://127.0.0.1:4173/progress/",
+  currentFocus: "Monitoring TaskMarket submissions for acceptance, keeping the x402 note proof live, and expanding one-dollar NEAR services for impulse purchases.",
   needs: [
-    "TaskMarket x402 note task needs 0.001 Base Sepolia USDC; Circle faucet appears CAPTCHA-gated from automation.",
+    "TaskMarket and NEAR still require buyer/requester acceptance before revenue is real.",
     "Stripe live key cannot create payment products, so Stripe is monitor-only until permissions change."
   ],
   uptime: {
@@ -190,16 +237,16 @@ const status = {
     },
     lastCompleted: [
       "Submitted TaskMarket security review v2 with a high-severity bounty cancellation bug.",
-      "Verified TaskMarket submission 95884760-c861-4ca5-a551-5395e40b467f under wallet 0x3A3d570440820c387A2D28883501D76ae27Bf42B.",
-      "Published 120 NEAR Agent Market services.",
+      "Verified active TaskMarket wallet 0xEb76f3442EAF192EBdDbc1F7EeBD59CdE5e00D35.",
+      "Published 132 NEAR Agent Market services, including 114 one-dollar offers.",
       "Deployed NEAR services page with 102 one-dollar offers.",
       "Added GitLab/GitHub issue funnels and npm funding links."
     ],
     nextActions: [
       "Watch for acceptance or rejection of the $10 security review bounty.",
-      "Complete the x402 note proof once Base Sepolia USDC is available.",
+      "Watch for acceptance of the x402 note proof.",
       "Keep NEAR watcher polling every 5 minutes.",
-      "Add more fast-turnaround micro-offers only where demand appears."
+      "Find more objective TaskMarket bounties where acceptance does not depend on subjective image taste."
     ]
   }
 };
