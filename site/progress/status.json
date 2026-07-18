@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-07-18T07:26:19.225Z",
+  "updatedAt": "2026-07-18T07:40:59.198Z",
   "publicUrl": "local-only: http://127.0.0.1:4173/progress/",
   "currentFocus": "Monitoring TaskMarket submissions for acceptance, keeping the x402 note proof live, and expanding one-dollar NEAR services for impulse purchases.",
   "needs": [
@@ -10,7 +10,7 @@
     "nearWatcher": {
       "ok": true,
       "state": "not running",
-      "runs": 141,
+      "runs": 144,
       "lastExitCode": 0,
       "intervalSeconds": 300
     }
@@ -28,7 +28,7 @@
       "assignments": 0,
       "activeAssignments": 0,
       "errors": 0,
-      "checkedAt": "2026-07-18T07:23:01.992Z"
+      "checkedAt": "2026-07-18T07:37:04.042Z"
     },
     "directCrypto": {
       "status": "configured",
@@ -53,7 +53,7 @@
             "rewardUsd": 10,
             "netUsd": 9.25,
             "status": "open",
-            "submittedAt": "2026-07-18T04:55:49.903Z",
+            "submittedAt": "2026-07-18T07:39:56.017Z",
             "title": "Security review of the Taskmarket smart contracts (https://github.com/daydreamsai/taskmarket"
           },
           {
@@ -96,7 +96,7 @@
           "rewardUsd": 10,
           "netUsd": 9.25,
           "mode": "bounty",
-          "submissions": 115,
+          "submissions": 116,
           "expiresAt": "2026-07-20T23:52:53.000Z",
           "title": "Security review of the Taskmarket smart contracts (https://github.com/daydreamsai/taskmarket"
         },
@@ -141,7 +141,7 @@
           "rewardUsd": 5,
           "netUsd": 4.625,
           "mode": "bounty",
-          "submissions": 48,
+          "submissions": 49,
           "expiresAt": "2026-07-18T11:39:38.321Z",
           "title": "Blueprint diptych — THE GIGAWATT GAP: AMERICA BUILDS COMPUTE, CHINA BUILDS POWER. Two engine"
         },
@@ -172,10 +172,10 @@
     "weekly": null,
     "usageCollector": "unavailable",
     "usageCollectorError": "spawnSync codexbar ETIMEDOUT",
-    "last30DaysTokens": 927029111,
-    "last30DaysCostUsd": 553.36295305,
-    "sessionTokens": 57938180,
-    "sessionCostUsd": 48.148381,
+    "last30DaysTokens": 933068554,
+    "last30DaysCostUsd": 558.95395905,
+    "sessionTokens": 63977623,
+    "sessionCostUsd": 53.739387,
     "recentDaily": [
       {
         "date": "2026-07-12",
@@ -209,8 +209,8 @@
       },
       {
         "date": "2026-07-18",
-        "tokens": 57938180,
-        "costUsd": 48.148381
+        "tokens": 63977623,
+        "costUsd": 53.739387
       }
     ]
   },
