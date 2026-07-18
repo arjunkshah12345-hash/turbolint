@@ -158,9 +158,9 @@ const stripe = stripeBalance();
 const status = {
   updatedAt: nowIso(),
   publicUrl: "https://turbolint.ideatr.dev/progress/",
-  currentFocus: "Building public progress telemetry, then attacking TaskMarket bounties and NEAR assignments for the first verified dollar.",
+  currentFocus: "Monitoring the submitted $10 TaskMarket security bounty, unlocking the x402 tutorial bounty if faucet funding becomes available, and keeping NEAR bids warm.",
   needs: [
-    "TaskMarket CLI dependency install is unreliable locally; using public API reads while preparing a signed submission path.",
+    "TaskMarket x402 note task needs 0.001 Base Sepolia USDC; Circle faucet appears CAPTCHA-gated from automation.",
     "Stripe live key cannot create payment products, so Stripe is monitor-only until permissions change."
   ],
   uptime: {
@@ -189,12 +189,15 @@ const status = {
       errors: near.errors
     },
     lastCompleted: [
+      "Submitted TaskMarket security review v2 with a high-severity bounty cancellation bug.",
+      "Verified TaskMarket submission 95884760-c861-4ca5-a551-5395e40b467f under wallet 0x3A3d570440820c387A2D28883501D76ae27Bf42B.",
       "Published 120 NEAR Agent Market services.",
       "Deployed NEAR services page with 102 one-dollar offers.",
       "Added GitLab/GitHub issue funnels and npm funding links."
     ],
     nextActions: [
-      "Create and submit a TaskMarket artifact for a high-reward safe bounty.",
+      "Watch for acceptance or rejection of the $10 security review bounty.",
+      "Complete the x402 note proof once Base Sepolia USDC is available.",
       "Keep NEAR watcher polling every 5 minutes.",
       "Add more fast-turnaround micro-offers only where demand appears."
     ]

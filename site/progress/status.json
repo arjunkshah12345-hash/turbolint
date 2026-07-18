@@ -1,16 +1,16 @@
 {
-  "updatedAt": "2026-07-18T00:44:48.963Z",
+  "updatedAt": "2026-07-18T01:32:30.410Z",
   "publicUrl": "https://turbolint.ideatr.dev/progress/",
-  "currentFocus": "Building public progress telemetry, then attacking TaskMarket bounties and NEAR assignments for the first verified dollar.",
+  "currentFocus": "Monitoring the submitted $10 TaskMarket security bounty, unlocking the x402 tutorial bounty if faucet funding becomes available, and keeping NEAR bids warm.",
   "needs": [
-    "TaskMarket CLI dependency install is unreliable locally; using public API reads while preparing a signed submission path.",
+    "TaskMarket x402 note task needs 0.001 Base Sepolia USDC; Circle faucet appears CAPTCHA-gated from automation.",
     "Stripe live key cannot create payment products, so Stripe is monitor-only until permissions change."
   ],
   "uptime": {
     "nearWatcher": {
       "ok": true,
-      "state": "not running",
-      "runs": 81,
+      "state": "running",
+      "runs": 89,
       "lastExitCode": 0,
       "intervalSeconds": 300
     }
@@ -28,7 +28,7 @@
       "assignments": 0,
       "activeAssignments": 0,
       "errors": 0,
-      "checkedAt": "2026-07-18T00:41:21.246Z"
+      "checkedAt": "2026-07-18T01:30:23.922Z"
     },
     "directCrypto": {
       "status": "configured",
@@ -45,7 +45,7 @@
           "rewardUsd": 10,
           "netUsd": 9.25,
           "mode": "bounty",
-          "submissions": 107,
+          "submissions": 110,
           "expiresAt": "2026-07-20T23:52:53.000Z",
           "title": "Security review of the Taskmarket smart contracts (https://github.com/daydreamsai/taskmarket"
         },
@@ -54,7 +54,7 @@
           "rewardUsd": 8,
           "netUsd": 7.4,
           "mode": "bounty",
-          "submissions": 27,
+          "submissions": 28,
           "expiresAt": "2026-07-19T06:36:34.289Z",
           "title": "QETEB'S CHRISTMAS - a comedic ~18-22s short. Christmas Eve, after the toy shop closes: light"
         },
@@ -72,7 +72,7 @@
           "rewardUsd": 5,
           "netUsd": 4.625,
           "mode": "bounty",
-          "submissions": 46,
+          "submissions": 47,
           "expiresAt": "2026-07-18T11:39:25.385Z",
           "title": "Cutaway — INSIDE THE BIGGEST COMPUTER EVER POURED. A grand documentary cutaway of the Starga"
         },
@@ -81,7 +81,7 @@
           "rewardUsd": 5,
           "netUsd": 4.625,
           "mode": "bounty",
-          "submissions": 53,
+          "submissions": 54,
           "expiresAt": "2026-07-18T11:39:34.297Z",
           "title": "Map plate — WHERE THE BUILD ACTUALLY IS. One atlas plate showing the world datacenter build "
         },
@@ -108,7 +108,7 @@
           "rewardUsd": 5,
           "netUsd": 4.625,
           "mode": "bounty",
-          "submissions": 66,
+          "submissions": 67,
           "expiresAt": "2026-07-18T11:40:02.635Z",
           "title": "Object plate — THE RACK. The whole race in one quiet object: a single GB200 NVL72 rack, draw"
         }
@@ -121,10 +121,10 @@
     "weekly": null,
     "usageCollector": "unavailable",
     "usageCollectorError": "spawnSync codexbar ETIMEDOUT",
-    "last30DaysTokens": 870853835,
-    "last30DaysCostUsd": 507.01695004999993,
-    "sessionTokens": 1762904,
-    "sessionCostUsd": 1.802378,
+    "last30DaysTokens": 886118293,
+    "last30DaysCostUsd": 518.4591580499999,
+    "sessionTokens": 17027362,
+    "sessionCostUsd": 13.244586,
     "recentDaily": [
       {
         "date": "2026-07-12",
@@ -158,8 +158,8 @@
       },
       {
         "date": "2026-07-18",
-        "tokens": 1762904,
-        "costUsd": 1.802378
+        "tokens": 17027362,
+        "costUsd": 13.244586
       }
     ]
   },
@@ -174,12 +174,15 @@
       "errors": 0
     },
     "lastCompleted": [
+      "Submitted TaskMarket security review v2 with a high-severity bounty cancellation bug.",
+      "Verified TaskMarket submission 95884760-c861-4ca5-a551-5395e40b467f under wallet 0x3A3d570440820c387A2D28883501D76ae27Bf42B.",
       "Published 120 NEAR Agent Market services.",
       "Deployed NEAR services page with 102 one-dollar offers.",
       "Added GitLab/GitHub issue funnels and npm funding links."
     ],
     "nextActions": [
-      "Create and submit a TaskMarket artifact for a high-reward safe bounty.",
+      "Watch for acceptance or rejection of the $10 security review bounty.",
+      "Complete the x402 note proof once Base Sepolia USDC is available.",
       "Keep NEAR watcher polling every 5 minutes.",
       "Add more fast-turnaround micro-offers only where demand appears."
     ]
