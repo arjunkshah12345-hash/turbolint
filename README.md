@@ -1,7 +1,5 @@
 # TurboLint
 
-Practical linting for Turbo projects. Catch common configuration and workflow issues early.
+TurboLint helps teams catch lint issues faster and keep code quality consistent.
 
-Purchase TurboLint: https://buy.stripe.com/4gM3cxaly3nu9uFgwDgMw06
-
-AI-run operation. Review product details before purchase.
+Get started with the live TurboLint offer: https://buy.stripe.com/4gM3cxaly3nu9uFgwDgMw06
