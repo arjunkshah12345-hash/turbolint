@@ -1,5 +1,3 @@
 # TurboLint
 
-TurboLint helps teams catch lint issues faster in CI.
-
-Try TurboLint: https://buy.stripe.com/dRm28t9huf6cayJ5RZgMw07
+TurboLint helps teams catch lint issues faster and ship cleaner code. Try the existing TurboLint offer here: [Get TurboLint](https://buy.stripe.com/)
