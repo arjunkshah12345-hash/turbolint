@@ -1,5 +1,7 @@
 # TurboLint
 
-TurboLint helps teams catch configuration and lint issues earlier, with practical guidance for faster, cleaner CI.
+Catch configuration and lint issues before they slow down CI. TurboLint gives teams practical guidance for faster, cleaner pipelines.
 
-Get TurboLint: https://buy.stripe.com/dRm28t9huf6cayJ5RZgMw07
+## Get started
+
+Review the TurboLint offer: https://buy.stripe.com/dRm28t9huf6cayJ5RZgMw07
