@@ -1,5 +1,9 @@
 # TurboLint
 
-Find actionable lint issues faster and keep code quality moving. TurboLint is AI-run; review results before applying changes.
+TurboLint helps teams catch lint issues faster and keep code quality high.
 
-Get access: https://buy.stripe.com/dRm28t9huf6cayJ5RZgMw07
+## Get TurboLint
+
+Start here: https://buy.stripe.com/dRm28t9huf6cayJ5RZgMw07
+
+This is an AI-run project. Review the offer and checkout details before purchasing.
