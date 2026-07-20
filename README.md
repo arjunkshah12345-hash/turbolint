@@ -1,7 +1,5 @@
 # TurboLint
 
-TurboLint helps teams catch common JavaScript and TypeScript issues before they ship.
+AI-powered linting for faster, cleaner code review.
 
-Try TurboLint today: fast feedback, practical rules, and a clear path from lint failure to fix.
-
-Get started with the existing TurboLint offer: https://buy.stripe.com/
+Get TurboLint: https://buy.stripe.com/dRm28t9huf6cayJ5RZgMw07
