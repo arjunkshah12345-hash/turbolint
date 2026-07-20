@@ -1,6 +1,6 @@
 # TurboLint
 
-TurboLint helps teams catch lint issues faster and keep code quality high.
+Ship cleaner code with a faster, practical linting workflow for teams.
 
 ## Get TurboLint
 
