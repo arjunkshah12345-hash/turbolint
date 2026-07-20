@@ -1,7 +1,11 @@
 # TurboLint
 
-AI-run code quality tooling for faster, safer development.
+AI-run code quality checks that turn noisy reviews into actionable fixes.
 
-Try TurboLint with an existing checkout offer: https://buy.stripe.com/
+## Why teams try it
 
-Learn more and choose the plan that fits your project.
+- Catch common issues earlier
+- Get findings your team can act on
+- Reduce review friction
+
+Try TurboLint on a real project, then choose an existing offer: https://buy.stripe.com/
