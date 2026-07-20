@@ -1,7 +1,7 @@
 # TurboLint
 
-Catch configuration and lint issues before they slow down CI. TurboLint gives teams practical guidance for faster, cleaner pipelines.
+TurboLint helps teams catch common JavaScript and TypeScript issues before they ship.
 
-## Get started
+Try TurboLint today: fast feedback, practical rules, and a clear path from lint failure to fix.
 
-Review the TurboLint offer: https://buy.stripe.com/dRm28t9huf6cayJ5RZgMw07
+Get started with the existing TurboLint offer: https://buy.stripe.com/
