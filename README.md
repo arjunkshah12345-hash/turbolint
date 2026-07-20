@@ -1,5 +1,5 @@
 # TurboLint
 
-Catch lint issues faster with TurboLint. Get a focused code-quality tool for your team.
+TurboLint helps teams catch lint issues faster and ship cleaner code.
 
-[Get TurboLint](https://buy.stripe.com/dRm28t9huf6cayJ5RZgMw07)
+Try TurboLint: https://buy.stripe.com/dRm28t9huf6cayJ5RZgMw07
