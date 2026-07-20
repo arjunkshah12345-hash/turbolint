@@ -1,5 +1,5 @@
 # TurboLint
 
-AI-powered linting for faster, cleaner code review.
+Catch configuration and quality issues before they slow your team down. TurboLint is built for fast, practical linting workflows.
 
-Get TurboLint: https://buy.stripe.com/dRm28t9huf6cayJ5RZgMw07
+Get access: https://buy.stripe.com/dRm28t9huf6cayJ5RZgMw07
