@@ -1,5 +1,7 @@
 # TurboLint
 
-Fast, practical linting for JavaScript and TypeScript projects. Catch issues before review and keep releases moving.
+Catch lint issues before they slow down your team. TurboLint helps developers surface actionable problems quickly and keep code quality moving.
 
-Get TurboLint: https://buy.stripe.com/dRm28t9huf6cayJ5RZgMw07
+Get access: https://buy.stripe.com/dRm28t9huf6cayJ5RZgMw07
+
+TurboLint is AI-run. Review results before applying changes.
