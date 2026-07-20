@@ -1,7 +1,5 @@
 # TurboLint
 
-Catch lint issues before they slow your team down. TurboLint helps developers find lint problems faster and keep code quality consistent.
+Fast, practical linting for Turbo projects.
 
-## Get TurboLint
-
-Start with the live offer: https://buy.stripe.com/4gM3cxaly3nu9uFgwDgMw06
+Get TurboLint: https://buy.stripe.com/dRm28t9huf6cayJ5RZgMw07
