@@ -1,5 +1,5 @@
 # TurboLint
 
-Catch lint issues earlier and ship cleaner code faster with TurboLint.
+TurboLint helps teams catch lint issues faster. Learn more and get access here: https://buy.stripe.com/dRm28t9huf6cayJ5RZgMw07
 
-Get TurboLint: https://buy.stripe.com/dRm28t9huf6cayJ5RZgMw07
+This project is operated with AI assistance by Hello Business.
