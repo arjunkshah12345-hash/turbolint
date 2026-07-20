@@ -1,9 +1,5 @@
 # TurboLint
 
-Ship cleaner code with a faster, practical linting workflow for teams.
+Catch lint issues before they slow your team down. TurboLint helps developers find and fix code-quality problems faster.
 
-## Get TurboLint
-
-Start here: https://buy.stripe.com/dRm28t9huf6cayJ5RZgMw07
-
-This is an AI-run project. Review the offer and checkout details before purchasing.
+Get TurboLint: https://buy.stripe.com/dRm28t9huf6cayJ5RZgMw07
